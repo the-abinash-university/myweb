@@ -33,7 +33,7 @@ const towers = [[196, 236, 150], [500, 220, 84], [612, 230, 52], [700, 225, 34],
       <path id="tower" d={tower} />
     </defs>
     <g class="stars">{starsIn(26, W, 90).map(([cx, cy, size]) => <circle cx={cx} cy={cy} r={size} />)}</g>
-    <g class="rising"><circle class="glow" cx="372" cy="86" r="50" /><circle class="disc" cx="372" cy="86" r="26" /><circle class="full-moon" cx="372" cy="86" r="26" /></g>
+    <g class="rising"><circle class="glow" cx="372" cy="86" r="50" /><circle class="disc" cx="372" cy="86" r="26" /><circle class="moon-halo" cx="296" cy="64" r="44" /><circle class="full-moon" cx="296" cy="64" r="24" /></g>
     {temple.far && <g class="far" transform="translate(372 208)" set:html={temple.far()} />}
     {hills.slice(0, 2).map(([d], i) => <path d={d} fill={`url(#hill-${i})`} />)}
     {temple.land && <g class="temple" transform={place} set:html={temple.land()} />}
