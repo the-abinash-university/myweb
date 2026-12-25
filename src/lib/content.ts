@@ -11,6 +11,15 @@ export const sections = {
     lede: 'Projects that interest me.',
     temple: 'tank',
   },
+  tools: {
+    label: 'Tools',
+    path: '/tools/',
+    itemPath: '/tools/',
+    description:
+      'Power systems software tools by Abinash Chaudhary: a friendlier plotting app, an ergonomic reading and writing tool, protection and control tools for relay settings, and electromagnetic transient studies.',
+    lede: 'Software I am building for power systems work.',
+    temple: 'wheel',
+  },
   writing: {
     label: 'Writing',
     path: '/blog/',

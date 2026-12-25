@@ -33,6 +33,15 @@ export const collections = {
     schema: entry.extend({ pubDate: z.coerce.date() }),
   }),
   projects: defineCollection({ loader: markdownIn('projects'), schema: entry }),
+  tools: defineCollection({
+    loader: markdownIn('tools'),
+    schema: entry.extend({
+      order: z.number().default(99), // position on the Tools page
+      status: z.string().default('In progress'),
+      url: z.url().optional(), // live app or website
+      repo: z.url().optional(), // source code
+    }),
+  }),
   publications: defineCollection({
     loader: markdownIn('publications'),
     schema: entry.extend({ publicationUrl: z.url().optional() }),

@@ -14,6 +14,7 @@ Everything visitors read is in `src/content/`.
 | Posts and tutorials | a file in `writing/` |
 | The wire on the home page and its pages | a file in `topics/` |
 | Side projects | a file in `projects/` |
+| Tools I am building | a file in `tools/` |
 | Papers and talks | a file in `publications/` |
 | Sanskrit verses | a file in `sanskrit/` |
 
@@ -60,6 +61,10 @@ At the foot of every page but home, the sun or moon comes up behind a great temp
 - **Keep it true.** Say only what two good sources agree on, list them under `sources`, and leave out disputed numbers. For temples that were attacked, say what happened, when, and who rebuilt. Then nobody can argue with the page.
 
 The Himalaya stands behind the temples that belong to it, and Machapuchare behind the home page landscape. In the rainy season the clouds hide the snows, as they do in life.
+
+### Add a tool
+
+Each tool on the Tools page is one file in `src/content/tools/`. Copy `tools/_template.md` and fill in `title`, `order` (its place on the page), `status` (for example `In progress` or `Available`) and `description`. When a tool has a live address or public code, add `url` and/or `repo`. Delete `draft: true` to show it.
 
 ### Add a Sanskrit verse
 
@@ -144,6 +149,7 @@ Astro runs once, reads your Markdown, and writes plain HTML files into `dist/`. 
 | `src/lib/tower.ts` | The outline of the tower, your mark |
 | `src/lib/temples.ts`, `src/components/Backdrop.astro` | The temple drawings behind the pages |
 | `src/components/Temples.astro`, `src/assets/temples/` | The Temples gallery under Sanskrit, and its photographs |
+| `src/components/ToolList.astro`, `src/content/tools/` | The Tools page, and its entries |
 | `src/components/Seasons.astro` | The landscape on the home page: everything that stands still |
 | `src/lib/skylines.ts` | The drawings of the temples on the horizon |
 | `src/lib/horizons.ts` | Decides which page gets which temple |

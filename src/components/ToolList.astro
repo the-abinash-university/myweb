@@ -1,0 +1,37 @@
+---
+// The tools I am building: each is one file in src/content/tools/.
+import type { CollectionEntry } from 'astro:content';
+import type { Section } from '../lib/content';
+
+interface Props {
+  entries: CollectionEntry<Section>[];
+}
+const { entries } = Astro.props;
+const order = (data: object) => ('order' in data && typeof data.order === 'number' ? data.order : 99);
+const tools = [...entries].sort((a, b) => order(a.data) - order(b.data) || a.data.title.localeCompare(b.data.title));
+---
+
+<ul class="tool-cards">
+  {tools.map((entry) => {
+    const data = entry.data;
+    const status = 'status' in data ? data.status : undefined;
+    const url = 'url' in data ? data.url : undefined;
+    const repo = 'repo' in data ? data.repo : undefined;
+    return (
+      <li>
+        <h2>
+          {data.title}
+          {status && <span class="tool-status">{status}</span>}
+        </h2>
+        <p>{data.description}</p>
+        {(url || repo) && (
+          <p class="meta">
+            {url && <a href={url}>Visit {data.title}</a>}
+            {url && repo && ' · '}
+            {repo && <a href={repo}>Source code</a>}
+          </p>
+        )}
+      </li>
+    );
+  })}
+</ul>

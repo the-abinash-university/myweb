@@ -9,10 +9,16 @@ import { entriesIn, getHome, sectionNames, sections, urlOf, type Section } from 
 export async function getStaticPaths() {
   const lists = await Promise.all(sectionNames.map(entriesIn));
   return lists.flatMap((list) =>
-    list.map((entry, i) => ({
-      params: { section: sections[entry.collection].itemPath.replaceAll('/', ''), id: entry.id },
-      props: { entry, before: list[i - 1], after: list[i + 1] },
-    })),
+    list.flatMap((entry, i) =>
+      entry.collection === 'tools'
+        ? []
+        : [
+            {
+              params: { section: sections[entry.collection].itemPath.replaceAll('/', ''), id: entry.id },
+              props: { entry, before: list[i - 1], after: list[i + 1] },
+            },
+          ],
+    ),
   );
 }
 
@@ -33,6 +39,7 @@ const schemaType = {
   projects: 'CreativeWork',
   publications: 'Article',
   sanskrit: 'Article',
+  tools: 'SoftwareApplication',
 };
 ---
 

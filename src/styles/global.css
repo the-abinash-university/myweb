@@ -220,6 +220,14 @@ a:hover { text-decoration-thickness: 2px; }
 
 .native { margin-left: 0.6em; color: var(--ochre); font-size: 0.8em; }
 
+/* Tools: one card for each tool in src/content/tools/ */
+.tool-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.tool-cards li { padding: 1.1rem 1.25rem 1.2rem; border: 1px solid var(--line); border-radius: 6px; }
+.tool-cards h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem; margin: 0 0 0.5rem; color: var(--ink); font-size: 1.4rem; }
+.tool-status { color: var(--muted); font-size: 0.8rem; font-style: italic; }
+.tool-cards p { margin: 0; }
+.tool-cards .meta { margin-top: 0.75rem; }
+
 /* Temples under Sanskrit: freely licensed photographs, brief notes and credits */
 .temples { margin-top: 4rem; }
 .temples-lede { color: var(--muted); }
@@ -294,10 +302,10 @@ a:hover { text-decoration-thickness: 2px; }
 /* The sun by day; the moon and stars by night */
 :is(.scene, .horizon) { --sun: var(--ochre); }
 [data-season='sharad'] .horizon, [data-season='shishira'] .horizon, .scene .sharad, .scene .shishira { --sun: #d8842f; }
-:is(.scene, .horizon) .glow { fill: light-dark(var(--sun), #f3ecd9); opacity: 0.1; }
-:is(.scene, .horizon) .disc { fill: light-dark(color-mix(in oklab, var(--sun) 55%, var(--paper)), #f3ecd9); }
+:is(.scene, .horizon) .glow { fill: light-dark(var(--sun), transparent); opacity: 0.1; }
+:is(.scene, .horizon) .disc { fill: light-dark(color-mix(in oklab, var(--sun) 55%, var(--paper)), transparent); }
 .scene .day { fill: light-dark(color-mix(in oklab, var(--sun) 55%, var(--paper)), transparent); }
-.scene .moon { fill: light-dark(transparent, #f3ecd9); }
+:is(.scene, .horizon) .moon { fill: light-dark(transparent, #f3ecd9); }
 :is(.scene, .horizon) .stars { fill: light-dark(transparent, #f3ecd9); opacity: 0.7; }
 :root:has([value='varsha']:checked) .stars { display: none; }
 .scene .cloud { fill: color-mix(in oklab, var(--green) 24%, var(--paper)); }
