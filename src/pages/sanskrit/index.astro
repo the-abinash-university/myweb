@@ -2,7 +2,9 @@
 import SanskritTabs from '../../components/SanskritTabs.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getHome, sections } from '../../lib/content';
+import { seasonOn } from '../../lib/seasons';
 const seasons = (await getHome()).data.seasons;
+const today = seasonOn(new Date());
 ---
 
 <SiteLayout title="Sanskrit" description={sections.sanskrit.description} temple="plan">
@@ -27,10 +29,21 @@ const seasons = (await getHome()).data.seasons;
   <div class="plate">
     <figure>
       <div class="plant" aria-hidden="true"></div>
+      <fieldset class="season-picker">
+        <legend class="visually-hidden">Choose a season</legend>
+        {seasons.list.map(({ id, sanskrit, name }) => (
+          <label>
+            <input type="radio" name="ritu" value={id} checked={id === today} />
+            <span lang="sa">{sanskrit}</span>
+            <span class="visually-hidden">{name}</span>
+          </label>
+        ))}
+      </fieldset>
       <figcaption>
-        {seasons.list.map(({ id, name, line, plant }) => (
+        {seasons.list.map(({ id, name, line, note, plant }) => (
           <div class:list={['ritu', id]}>
             <p><b>{name}.</b> {line}</p>
+            {note && <p class="season-note">{note}</p>}
             <small>{plant}</small>
           </div>
         ))}
