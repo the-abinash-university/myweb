@@ -9,6 +9,8 @@ I am a licensed Professional Engineer (PE) with over seven years of experience i
 
 In the age of AI, I'm trying to create a space where humans can learn and grow in knowledge. Feel free to reach out if you feel like collaborating!
 
+I also keep a small collection of [Sanskrit verses and temples](/sanskrit/).
+
 <details>
 <summary><h2>Highlights</h2></summary>
 

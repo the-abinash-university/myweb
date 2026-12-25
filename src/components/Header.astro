@@ -9,6 +9,8 @@ const isAbout = ({ href }: { href: string }) => href === '/about/';
 // A section appears in the menu once it has something published in it.
 const sectionLinks = [];
 for (const section of sectionNames) {
+  // Sanskrit is a quiet collection, reached from the footer and About, not the main menu.
+  if (section === 'sanskrit') continue;
   if ((await entriesIn(section)).length > 0) {
     sectionLinks.push({ href: sections[section].path, label: sections[section].label });
   }

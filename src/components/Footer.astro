@@ -4,7 +4,10 @@ const { name, email, links } = (await getHome()).data;
 ---
 
 <footer class="site-footer">
-  <span>&copy; {new Date().getFullYear()} {name}</span>
+  <div class="footer-note">
+    <span>&copy; {new Date().getFullYear()} {name}</span>
+    <a class="sanskrit-link" href="/sanskrit/">Sanskrit — verses and temples</a>
+  </div>
   <nav aria-label="Contact and profiles">
     {email && <a href={`mailto:${email}`}>Email</a>}
     {links.map(({ label, url }) => <a href={url} rel="me">{label}</a>)}

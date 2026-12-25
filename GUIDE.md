@@ -32,7 +32,7 @@ git commit -m "Add post on effective grounding"
 git push
 ```
 
-Projects and publications work the same way. A section joins the menu when it has its first published entry. To add a whole new page, put a file such as `teaching.md` directly in `src/content/`, with a `title` and `description`.
+Projects and publications work the same way. A section joins the menu when it has its first published entry. Sanskrit is kept out of the main engineering menu on purpose: it is reached from a quiet link in the footer and from the About page. To put it back in the menu, remove the `section === 'sanskrit'` skip in `src/components/Header.astro`. To add a whole new page, put a file such as `teaching.md` directly in `src/content/`, with a `title` and `description`.
 
 ### Temples behind the pages
 

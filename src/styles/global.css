@@ -159,6 +159,8 @@ a:hover { text-decoration-thickness: 2px; }
   cursor: pointer;
 }
 .theme-toggle[hidden] { display: none; }
+.footer-note { display: flex; flex-direction: column; gap: 0.05rem; }
+.site-footer .sanskrit-link { color: var(--muted); font-size: 0.9rem; }
 .site-footer {
   justify-content: space-between;
   border-top: 1px solid var(--line);
