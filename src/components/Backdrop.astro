@@ -1,0 +1,13 @@
+---
+// A temple, or a part of one, in faint lines behind the page.
+import { temples, type Temple } from '../lib/temples';
+
+interface Props {
+  temple: Temple;
+}
+const { draw, fit } = temples[Astro.props.temple];
+---
+
+<div class:list={['backdrop', fit]} aria-hidden="true">
+  <svg viewBox="0 0 1000 1000" set:html={draw()} />
+</div>

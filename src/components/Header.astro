@@ -19,13 +19,16 @@ const links = [
   ...pageLinks.filter(isAbout),
 ];
 const path = Astro.url.pathname;
+// On a post, its tab stays marked.
+const isInside = (href: string) =>
+  sectionNames.some((name) => sections[name].path === href && path.startsWith(sections[name].itemPath));
 ---
 
 <header class="site-header">
   <a class="site-name" href="/">{name}</a>
   <nav aria-label="Main">
     {links.map(({ href, label }) => (
-      <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+      <a href={href} aria-current={path === href ? 'page' : isInside(href) ? 'true' : undefined}>{label}</a>
     ))}
   </nav>
   <button class="theme-toggle" type="button" aria-label="Switch between light and dark" hidden>

@@ -8,13 +8,15 @@ interface Props {
 }
 const { section } = Astro.props;
 const info = sections[section];
-const { label, description, lede } = info;
+const { label, description, lede, temple } = info;
 const nativeLabel = 'nativeLabel' in info ? info.nativeLabel : undefined;
+const aiNote = 'aiNote' in info ? info.aiNote : undefined;
 const entries = await entriesIn(section);
 ---
 
-<SiteLayout title={label} description={description} noindex={entries.length === 0}>
+<SiteLayout title={label} description={description} noindex={entries.length === 0} temple={temple}>
   <h1>{label}{nativeLabel && ' '}{nativeLabel && <span class="native" lang="sa">{nativeLabel}</span>}</h1>
   <p class="lede">{lede}</p>
+  {aiNote && <p class="aside">{aiNote}</p>}
   {entries.length > 0 ? <EntryList entries={entries} leaves={section === 'sanskrit'} /> : <p>Nothing published here yet.</p>}
 </SiteLayout>

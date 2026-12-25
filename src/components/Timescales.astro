@@ -1,18 +1,21 @@
 ---
 // The wire from fast to slow. Each file in src/content/topics/ is one point.
 import { visibleTopics } from '../lib/content';
+import Wave from './Wave.astro';
 
 interface Props {
   current?: string;
+  curves?: boolean; // show each topic's curve above its point
 }
-const { current } = Astro.props;
+const { current, curves = false } = Astro.props;
 const topics = await visibleTopics();
 ---
 
 <nav aria-label="Topics, from fast to slow">
-  <ol class="timescales">
+  <ol class:list={['timescales', { curves }]}>
     {topics.map(({ id, data }) => (
       <li>
+        {curves && data.wave && <Wave id={data.wave} small />}
         <strong>{data.time}</strong>
         <a href={`/topics/${id}/`} aria-current={id === current ? 'page' : undefined}>{data.title}</a>
       </li>

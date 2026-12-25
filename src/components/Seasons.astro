@@ -10,6 +10,8 @@ import Goose from '../assets/animals/goose.svg';
 import Peafowl from '../assets/animals/peafowl.svg';
 import { placeTower, ridge, starsIn, wirePath, wiresAlong } from '../lib/landscape';
 import { seasonOn, type SeasonId } from '../lib/seasons';
+import { fishtail, pagoda } from '../lib/skylines';
+import { templeInLandscape } from '../lib/temples';
 import { tower } from '../lib/tower';
 
 interface Props {
@@ -30,6 +32,7 @@ const hills = [
 // The line of towers: [centre, ground, height], receding to the right.
 const towers = [[520, 440, 372], [682, 372, 128], [752, 350, 70], [794, 338, 42]] as const;
 const wires = wiresAlong(towers);
+const temple = templeInLandscape(); // by the river; at night a lamp burns at its door
 
 // The animals of each season, a little larger than life so they can be seen:
 // [name, centre, ground, height, facing the other way?].
@@ -87,7 +90,21 @@ const stars = starsIn(46, W, 190).filter(([x, y]) => Math.hypot(x - 380, (y - 14
         <path class="moon" transform="rotate(-35 394 106)" d="M384 74a36 36 0 1 0 22 62a30 30 0 1 1 -22 -62z" />
       </g>
 
-      {hills.map(([d], i) => <path d={d} fill={`url(#hill-${i})`} />)}
+      <g class="far">
+        <path class="far-rock" d={fishtail.rock} /><path class="far-snow" d={fishtail.snow} /><path class="far-shade" d={fishtail.shade} />
+      </g>
+      {hills.map(([d], i) => (
+        <>
+          {i === hills.length - 1 && <g class="temple" transform="translate(618 334) scale(0.5)" set:html={pagoda()} />}
+          {i === hills.length - 1 && (
+            <g class="temple" transform="translate(374 351) scale(0.88)">
+              <path class="back" d={temple.back} /><path class="front" d={temple.front} /><path class="base" d={temple.base} />
+              <path class="door" d={temple.door} />
+            </g>
+          )}
+          <path d={d} fill={`url(#hill-${i})`} />
+        </>
+      ))}
       <path class="water" d="M402 352C452 358 470 364 420 374S300 388 350 402S470 424 330 470H520C560 430 470 408 420 398S420 384 462 374S480 356 402 352Z" />
 
       <g class="wires">

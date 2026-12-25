@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { seasonIds } from './lib/seasons';
+import { skylineIds } from './lib/skylines';
 import { waveIds } from './lib/waves';
 
 // Files starting with "_" (such as _template.md) are ignored.
@@ -57,10 +58,23 @@ export const collections = {
       draft: z.boolean().default(false),
     }),
   }),
+  // The temples on the horizon. src/lib/horizons.ts deals them out to the pages.
+  temples: defineCollection({
+    loader: markdownIn('temples'),
+    schema: z.strictObject({
+      name: z.string(),
+      place: z.string(),
+      drawing: z.enum(skylineIds),
+      page: z.string().regex(/^\/.*\/$/, 'Write it like /about/').optional(), // always this page
+      note: z.string(),
+      sources: z.array(z.url()).min(1),
+    }),
+  }),
   home: defineCollection({
     loader: glob({ base: './src/content', pattern: 'home.md' }),
     schema: z.strictObject({
       heading: z.string(),
+      bridge: z.string().optional(),
       title: z.string(),
       name: z.string(),
       description: z.string(),

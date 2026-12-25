@@ -4,20 +4,24 @@ import Date from '../../components/Date.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import Verse from '../../components/Verse.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { entriesIn, getHome, sectionNames, sections, type Section } from '../../lib/content';
+import { entriesIn, getHome, sectionNames, sections, urlOf, type Section } from '../../lib/content';
 
 export async function getStaticPaths() {
   const lists = await Promise.all(sectionNames.map(entriesIn));
-  return lists.flat().map((entry) => ({
-    params: { section: sections[entry.collection].itemPath.replaceAll('/', ''), id: entry.id },
-    props: { entry },
-  }));
+  return lists.flatMap((list) =>
+    list.map((entry, i) => ({
+      params: { section: sections[entry.collection].itemPath.replaceAll('/', ''), id: entry.id },
+      props: { entry, before: list[i - 1], after: list[i + 1] },
+    })),
+  );
 }
 
 interface Props {
   entry: CollectionEntry<Section>;
+  before?: CollectionEntry<Section>; // its neighbours in the list
+  after?: CollectionEntry<Section>;
 }
-const { entry } = Astro.props;
+const { entry, before, after } = Astro.props;
 const { title, description, pubDate, tags, draft } = entry.data;
 const publicationUrl = entry.collection === 'publications' ? entry.data.publicationUrl : undefined;
 const sanskrit = entry.collection === 'sanskrit' ? entry.data : undefined;
@@ -32,7 +36,7 @@ const schemaType = {
 };
 ---
 
-<SiteLayout title={title} description={description} type="article">
+<SiteLayout title={title} description={description} type="article" temple={section.temple}>
   <JsonLd
     data={{
       '@type': schemaType[entry.collection],
@@ -55,7 +59,7 @@ const schemaType = {
         {tags.length > 0 && <span>{tags.join(', ')}</span>}
       </p>
     )}
-    {publicationUrl && <p><a href={publicationUrl}>View publication</a></p>}
+    {publicationUrl && <p>Published at <a href={publicationUrl}>{new URL(publicationUrl).hostname.replace('www.', '')}</a></p>}
     {sanskrit && <div class="leaf"><Verse {...sanskrit.verse} /></div>}
     {sanskrit && sanskrit.words.length > 0 && (
       <section>
@@ -71,5 +75,12 @@ const schemaType = {
       </section>
     )}
     <div class:list={['prose', entry.collection === 'writing' && 'story']}><Content /></div>
+    {'aiNote' in section && <p class="aside">{section.aiNote}</p>}
   </article>
+  {(before || after) && (
+    <nav class="neighbours" aria-label={`More in ${section.label}`}>
+      {before && <a href={urlOf(before)} rel="prev"><small>Previous</small> {before.data.title}</a>}
+      {after && <a class="after" href={urlOf(after)} rel="next"><small>Next</small> {after.data.title}</a>}
+    </nav>
+  )}
 </SiteLayout>

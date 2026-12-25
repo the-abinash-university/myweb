@@ -7,15 +7,11 @@ photoAlt: Portrait of Abinash Chaudhary
 
 I am a licensed Professional Engineer (PE) with over seven years of experience in power systems engineering, passionate about electromagnetic phenomena, power system dynamics, and grid analysis. My experience spans electromagnetic transient (EMT) simulations, protection and control, and transmission and distribution planning. I am experienced in working with NERC standards and the requirements and practices of Independent System Operators (ISOs) and Regional Transmission Organizations (RTOs) across North America.
 
-I have conducted power system studies using industry-standard tools, including PSCAD, PSS®E, PowerWorld, PowerGem TARA, ASPEN OneLiner, CYME, Synergi, and Milsoft WindMil, and have experience developing power system models in RSCAD.
-
-Beyond power systems studies, I combine engineering expertise with software development to build custom tools, automate analyses, and streamline engineering workflows. I am proficient in Rust, C, C++, Python, and JavaScript, and enjoy applying computational methods and software solutions to complex engineering challenges.
-
-I hold a Master of Science in Electrical Engineering (MSEE), specializing in power systems, from the University of Houston, and a bachelor’s degree in Electrical Engineering from Pulchowk Campus, Institute of Engineering, Tribhuvan University, Nepal.
-
 In the age of AI, I'm trying to create a space where humans can learn and grow in knowledge. Feel free to reach out if you feel like collaborating!
 
-## Highlights
+<details>
+<summary><h2>Highlights</h2></summary>
+
 - 7+ years of experience.
 - Licensed Professional Engineer (PE) in Illinois.
 - Skilled in PSCAD, PSS®E, Aspen OneLiner, PowerGEM TARA, CYME, Synergi, Milsoft WindMil, SKM, EasyPower, ETAP, and PSS®CAPE.
@@ -25,19 +21,19 @@ In the age of AI, I'm trying to create a space where humans can learn and grow i
 - Served renewable energy developers including AES Clean Energy, BrightNight Power, and Geronimo Solar.
 - Performed transmission planning studies for clients under NYISO, ISO-NE, MISO, PJM, CAISO, and SPP.
 
-## Leadership experience
+</details>
 
-- Led and mentored supervisors overseeing interconnection, reliability, protection, and planning studies.
-- Oversee a group of 50 engineers working across multiple clients in a highly dynamic environment.
-- Participate in and provide subject matter expertise on critical aspects of the planning and studies department.
+<details>
+<summary><h2>Studies and software</h2></summary>
 
-## Business development experience
+I have conducted power system studies using industry-standard tools, including PSCAD, PSS®E, PowerWorld, PowerGem TARA, ASPEN OneLiner, CYME, Synergi, and Milsoft WindMil, and have experience developing power system models in RSCAD.
 
-- Successfully led proposal and bid efforts to secure large- and small-scale projects for the team. Contributed to technical and commercial sections, participated in bid calls, and coordinated go/no-go decisions with the team.
-- Presented capabilities and answered questions for prospective utility and developer clients.
-- Established relationships with utilities and expanded into new workstreams by demonstrating technical capabilities and successful delivery, earning client trust.
+Beyond power systems studies, I combine engineering expertise with software development to build custom tools, automate analyses, and streamline engineering workflows. I am proficient in Rust, C, C++, Python, and JavaScript, and enjoy applying computational methods and software solutions to complex engineering challenges.
 
-## Tools
+</details>
+
+<details>
+<summary><h2>Tools I built</h2></summary>
 
 ### Data Maintenance Tool
 
@@ -74,3 +70,30 @@ Integration of planning models with GIS data supports collaboration and informat
 The tool consolidates the planning model and proposed changes into an intermediate file, then exports a KML or KMZ containing relevant updates, details, and comments. This helps downstream engineering teams work independently and reduces reliance on the planning team.
 
 The intermediate file can also be modified directly to incorporate updates, minimizing back-and-forth between planning and design teams and improving workflow efficiency.
+
+</details>
+
+<details>
+<summary><h2>Leadership</h2></summary>
+
+- Led and mentored supervisors overseeing interconnection, reliability, protection, and planning studies.
+- Oversee a group of 50 engineers working across multiple clients in a highly dynamic environment.
+- Participate in and provide subject matter expertise on critical aspects of the planning and studies department.
+
+</details>
+
+<details>
+<summary><h2>Business development</h2></summary>
+
+- Successfully led proposal and bid efforts to secure large- and small-scale projects for the team. Contributed to technical and commercial sections, participated in bid calls, and coordinated go/no-go decisions with the team.
+- Presented capabilities and answered questions for prospective utility and developer clients.
+- Established relationships with utilities and expanded into new workstreams by demonstrating technical capabilities and successful delivery, earning client trust.
+
+</details>
+
+<details>
+<summary><h2>Education</h2></summary>
+
+I hold a Master of Science in Electrical Engineering (MSEE), specializing in power systems, from the University of Houston, and a bachelor’s degree in Electrical Engineering from Pulchowk Campus, Institute of Engineering, Tribhuvan University, Nepal.
+
+</details>

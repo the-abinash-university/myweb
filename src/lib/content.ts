@@ -1,5 +1,6 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 
+// temple: the drawing behind the section's pages, from src/lib/temples.ts.
 export const sections = {
   projects: {
     label: 'Projects',
@@ -7,7 +8,8 @@ export const sections = {
     itemPath: '/side-projects/',
     description:
       'Power systems and software side projects by Abinash Chaudhary, exploring utility engineering, grid analysis, and open-source tools.',
-    lede: 'Here, I share the details about projects that interest me.',
+    lede: 'Projects that interest me.',
+    temple: 'tank',
   },
   writing: {
     label: 'Writing',
@@ -15,7 +17,8 @@ export const sections = {
     itemPath: '/posts/',
     description:
       'Power systems engineering articles and tutorials on EMT studies, electrical utilities, grid planning, and open-source tools by Abinash Chaudhary.',
-    lede: 'A lot of me and my thoughts, and tutorials on stuff that I feel I know well.',
+    lede: 'My thoughts, and tutorials on what I know well.',
+    temple: 'pillar',
   },
   publications: {
     label: 'Publications',
@@ -23,7 +26,8 @@ export const sections = {
     itemPath: '/publications/',
     description:
       'Power systems engineering publications and presentations by Abinash Chaudhary, including utility planning, studies, data centers, and inverter-based resource studies.',
-    lede: 'Research publications and presentations.',
+    lede: 'Papers and presentations.',
+    temple: 'tower',
   },
   sanskrit: {
     label: 'Sanskrit',
@@ -33,6 +37,8 @@ export const sections = {
     description:
       'A small, selected collection of Sanskrit verses for beginners, with the original, how to read it, and the meaning of each word.',
     lede: "A small, selected collection. I'm still learning.",
+    aiNote: 'I used AI to help find these verses and write their meanings. The sources are on each page, so please check them too.',
+    temple: 'plan',
   },
 } as const;
 

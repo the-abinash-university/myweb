@@ -103,7 +103,7 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-padding-top: 1.5rem; overflow-x: clip; } /* full-width art ignores the scrollbar */
+html { scroll-padding-top: 1.5rem; overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* full-width art ignores the scrollbar */
 
 body {
   max-width: 46rem;
@@ -168,7 +168,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Home */
 .intro { text-align: center; }
-.intro h1 { margin: 2rem 0 0; font-size: 1.3rem; line-height: 1.5; }
+.intro h1 { margin: 2rem 0 0; font-size: 1.55rem; line-height: 1.5; }
 .intro p { margin: 1rem 0 0; }
 
 /* From fast to slow: a wire with a point for each topic */
@@ -193,6 +193,11 @@ a:hover { text-decoration-thickness: 2px; }
   background: var(--ochre);
 }
 .timescales strong { display: block; color: var(--ink); font-size: 1.3rem; font-weight: 400; }
+/* On the home page, each point carries its curve */
+.timescales.curves { width: min(100vw - 2.5rem, 50rem); margin: 8rem 0 0 50%; translate: -50%; }
+.timescales .wave { position: absolute; right: 1.25rem; bottom: calc(100% + 1.1rem); left: 0; margin: 0; }
+.wave.small svg { height: 4.75rem; }
+.bridge { max-width: 30rem; margin: 3.5rem auto 0; color: var(--muted); font-style: italic; text-align: center; text-wrap: balance; }
 .timescales [aria-current] { color: inherit; text-decoration: none; }
 .timescales li:has([aria-current])::before { box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--ochre); }
 
@@ -253,6 +258,35 @@ a:hover { text-decoration-thickness: 2px; }
 .scene.windy .wires, .scene.windy .animals > * { display: none; }
 :is(.scene, .horizon) .hill stop:first-child { stop-color: color-mix(in oklab, var(--green) var(--depth), var(--paper)); }
 :is(.scene, .horizon) .hill stop:last-child { stop-color: color-mix(in oklab, var(--green) calc(var(--depth) / 4), var(--paper)); }
+/* Sandstone, and a lamp at the door by night */
+:is(.scene, .horizon) .temple { --stone: light-dark(color-mix(in oklab, var(--ochre) 42%, var(--paper)), color-mix(in oklab, var(--ochre) 30%, var(--paper))); }
+:is(.scene, .horizon) .temple .back { fill: var(--stone); }
+:is(.scene, .horizon) .temple :is(.front, .base) { fill: color-mix(in oklab, var(--stone) 86%, var(--ink)); }
+:is(.scene, .horizon) .temple .base { fill: color-mix(in oklab, var(--stone) 78%, var(--green)); }
+:is(.scene, .horizon) .temple .door { fill: light-dark(color-mix(in oklab, var(--stone) 50%, var(--ink)), #f2b65a); }
+:is(.scene, .horizon) .temple .pit { fill: color-mix(in oklab, var(--stone) 62%, light-dark(var(--ink), #000)); }
+.horizon .temple .rock { fill: color-mix(in oklab, var(--green) 34%, color-mix(in oklab, var(--stone) 45%, var(--paper))); }
+.horizon .temple .crack { fill: var(--ink); opacity: 0.16; }
+.horizon .water { fill: light-dark(#b9c8bf, #1b2a2e); }
+:is(.scene, .horizon) .temple .roof { fill: light-dark(#8a5a3c, #4d382b); }
+:is(.scene, .horizon) .temple .gold { fill: light-dark(#cf9a35, #86662c); }
+.horizon .temple .brick { fill: light-dark(#a5644a, #46302a); }
+.horizon .temple .timber { fill: light-dark(#5b3c2a, #2b2019); }
+.horizon .temple .silver { fill: light-dark(#d9d3c6, #5e5d5a); }
+.horizon .temple .spout { fill: light-dark(#dfe9ea, #7f959b); }
+/* Ellora: grass over dark basalt, and the temple cut from the same stone */
+.horizon .temple .slope { fill: color-mix(in oklab, color-mix(in oklab, var(--green) 78%, var(--ochre)) 36%, var(--paper)); }
+.horizon .temple .wall { fill: light-dark(#8f8171, #2c2a27); }
+.horizon .temple .wall-dark { fill: light-dark(#75685a, #201f1d); }
+.horizon .temple .wall ~ .pit { fill: light-dark(#4b4138, #100f0e); }
+.horizon .temple .k1 { fill: light-dark(#c2b096, #57524a); }
+.horizon .temple .k2 { fill: light-dark(#a4917a, #46423c); }
+.horizon .temple .k3 { fill: light-dark(#6e5f50, #24221f); }
+/* The Himalaya. In the rains the clouds hide it. */
+.far-rock { fill: light-dark(color-mix(in oklab, #7b8a99 27%, var(--paper)), #171d26); }
+.far-snow { fill: light-dark(#fdfbf5, #7e8896); }
+.far-shade { fill: light-dark(#8799ad, #28313e); opacity: 0.42; }
+[data-season='varsha'] .horizon .far, :root:has([value='varsha']:checked) .far { display: none; }
 .scene .water { fill: color-mix(in oklab, var(--ochre) 9%, var(--paper)); }
 /* The sun by day; the moon and stars by night */
 :is(.scene, .horizon) { --sun: var(--ochre); }
@@ -286,6 +320,18 @@ a:hover { text-decoration-thickness: 2px; }
 .wind-toggle { margin-top: 0.35rem; padding: 0.35rem 0.5rem; border: 0; background: none; color: var(--muted); font: inherit; font-size: 1rem; font-style: italic; cursor: pointer; }
 .wind-toggle:hover { color: var(--ochre); }
 @media (prefers-reduced-motion: reduce) { .ritu, .wave .sweep { animation: none !important; } }
+
+/* Temple engineering, in faint lines behind every page */
+.backdrop { position: fixed; z-index: -1; inset: 0 0 auto; height: 100lvh; overflow: hidden; pointer-events: none; }
+.backdrop svg { position: absolute; bottom: 0; left: 50%; width: 100lvh; height: 100lvh; translate: -50%; fill: var(--paper); stroke: var(--green); stroke-width: 1.2px; opacity: 0.18; }
+.backdrop.wide svg { bottom: 50%; width: max(100vw, 100lvh); height: max(100vw, 100lvh); translate: -50% 50%; opacity: 0.13; }
+/* On the home page it stands at the foot, clear of the landscape */
+body:has(.scene) { position: relative; }
+body:has(.scene) .backdrop { position: absolute; inset: auto auto 0 50%; width: min(100vw, 53rem); translate: -50%; }
+@media (prefers-contrast: more) { .backdrop { display: none; } }
+.temple-note { max-width: 30rem; margin: 0 auto 1.5rem; color: var(--muted); font-size: 1rem; line-height: 1.45; text-align: center; text-wrap: balance; }
+.temple-note small { display: block; font-size: 0.95rem; font-style: italic; }
+.aside { color: var(--muted); font-size: 1rem; line-height: 1.45; }
 
 /* A plant of the season: in the margin where there is room */
 .plant {
@@ -324,7 +370,7 @@ main + .plant { display: none; }
 /* The horizon at the foot of every page but home. The sun rises as you read. */
 .horizon {
   width: min(100vw, 53rem);
-  height: 13rem;
+  height: 15.5rem;
   margin: 0 0 0 50%;
   translate: -50%;
   overflow: hidden;
@@ -407,6 +453,23 @@ main:has(.plate) ~ .site-footer { border-top: 1px solid var(--line); }
 .entries h2, .entries h3 { margin: 0 0 0.25rem; color: inherit; font-size: 1.3rem; }
 .entries p { margin: 0; }
 .meta { display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--muted); font-size: 1rem; }
+/* Sections that fold: points on a wire, filled when open */
+details { padding-left: 1.5rem; border-left: 1px solid var(--green); }
+details[open] { padding-bottom: 1.5rem; }
+summary { position: relative; padding: 0.45rem 0; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ''; position: absolute; top: 1.15rem; left: calc(-1.5rem - 6px); width: 9px; height: 9px; border: 1px solid var(--ochre); border-radius: 50%; background: var(--paper); }
+[open] > summary::before, summary:hover::before { background: var(--ochre); }
+summary h2 { display: inline; margin: 0; font-size: 1.4rem; }
+details h3:first-of-type { margin-top: 0.75rem; }
+
+/* The way on from one entry to the next */
+.neighbours { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 3.5rem; }
+.neighbours a { flex: 1 1 12rem; text-decoration: none; }
+.neighbours a:hover { text-decoration: underline; }
+.neighbours small { display: block; color: var(--muted); }
+.neighbours .after { text-align: right; }
+
 .lede { color: var(--muted); font-size: 1.3rem; font-style: italic; line-height: 1.45; }
 .draft {
   margin-left: 0.5rem;
@@ -454,7 +517,12 @@ main:has(.plate) ~ .site-footer { border-top: 1px solid var(--line); }
   main { padding-top: 1.5rem; }
   .timescales { flex-direction: column; margin-top: 2rem; }
   .timescales li { padding: 0 0 1.25rem 1.5rem; border: 0; border-left: 1px solid var(--green); }
-  .timescales li:last-child { padding-bottom: 0; }
+  .timescales.curves { width: auto; margin: 2rem 0 0; translate: none; }
+  /* the curve sits beside its words */
+  .timescales.curves li { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.25rem; align-items: start; padding-bottom: 1.75rem; }
+  .timescales .wave { position: static; grid-area: 1 / 2 / span 2; }
+  .wave.small svg { height: 3.5rem; }
+  .timescales li:last-child, .timescales.curves li:last-child { padding-bottom: 0; }
   .timescales li::before { top: 0.55rem; left: -5px; }
   .verse blockquote { font-size: 1.25rem; }
   .leaf { margin-inline: -0.5rem; padding: 1.75rem 2.1rem; }
@@ -462,10 +530,22 @@ main:has(.plate) ~ .site-footer { border-top: 1px solid var(--line); }
   .leaf::before, .leaves li::before { left: 0.6rem; }
   .leaf::after, .leaves li::after { right: 0.6rem; }
   .leaves::before { inset-inline: calc(0.6rem + 6.5px); }
-  .horizon { height: 10rem; }
+  .horizon { height: min(12rem, 43vw); } /* keeps the whole tower in view */
   .plate { grid-template-columns: 1fr; margin: 3rem 0; }
   .plate .plant { width: 15rem; height: 20rem; margin: 0 auto; }
   .prose .portrait { width: 8rem; margin-left: 1rem; }
+  .prose :is(ul, ol) { padding-left: 1.25rem; }
+  .seasons fieldset { gap: 0 clamp(0.6rem, 3.5vw, 1.25rem); }
+}
+
+/* Fingers need more room than a mouse */
+@media (pointer: coarse) {
+  .site-header a, .site-footer a, .seasons label { padding-block: 0.5rem; }
+  .theme-toggle { width: 2.75rem; height: 2.75rem; margin-right: -0.8rem; }
+  .wind-toggle { padding: 0.6rem 0.75rem; }
+  summary { padding-block: 0.6rem; }
+  summary::before { top: 1.3rem; }
+  .timescales a { display: inline-block; padding-block: 0.4rem; }
 }
 
 @media print {
@@ -473,7 +553,11 @@ main:has(.plate) ~ .site-footer { border-top: 1px solid var(--line); }
   :root, :root[data-theme] { color-scheme: light; --paper: white; }
   body { max-width: none; padding: 0; font-size: 10.5pt; }
   main { padding: 0; }
-  .site-header, .site-footer, .plant, .horizon, body::before, body::after { display: none; }
+  .site-header, .site-footer, .plant, .horizon, .backdrop, .temple-note, body::before, body::after { display: none; }
+  .neighbours { display: none; }
+  details { padding: 0; border: 0; }
+  details::details-content { content-visibility: visible; height: auto; }
+  summary::before { display: none; }
   h2, h3 { break-after: avoid; }
   li { break-inside: avoid; }
 }

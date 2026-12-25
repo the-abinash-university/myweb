@@ -2,16 +2,24 @@
 // The line goes on: hills, towers and wires at the foot of every page except
 // home, which has the full landscape. The sun (by night, the moon) rises as
 // you read, in browsers that support it; in others it has already risen.
+// It comes up behind a great temple, a different one for each part of the site.
 import { placeTower, ridge, starsIn, wirePath, wiresAlong } from '../lib/landscape';
+import { skylines, type Scene, type Skyline } from '../lib/skylines';
 import { tower } from '../lib/tower';
 
-const [W, H] = [864, 210];
+interface Props {
+  skyline: Skyline;
+}
+const temple: Scene = skylines[Astro.props.skyline];
+const place = `translate(372 ${208 - (temple.lift ?? 0)})`;
+
+const [W, H] = [864, 250];
 const hills = [
-  [ridge(W, H, 150, 90, 3.4, true), 15],
-  [ridge(W, H, 172, 60, 1.2), 28],
-  [ridge(W, H, 196, 40, 5.1), 44],
+  [ridge(W, H, 190, 90, 3.4, true), 15],
+  [ridge(W, H, 212, 60, 1.2), 28],
+  [ridge(W, H, 236, 40, 5.1), 44],
 ] as const;
-const towers = [[196, 200, 150], [430, 184, 84], [578, 174, 52], [676, 168, 34], [742, 164, 23]] as const;
+const towers = [[196, 236, 150], [500, 220, 84], [612, 230, 52], [700, 225, 34], [762, 228, 23]] as const;
 ---
 
 <div class="horizon" aria-hidden="true">
@@ -25,9 +33,14 @@ const towers = [[196, 200, 150], [430, 184, 84], [578, 174, 52], [676, 168, 34],
       <path id="tower" d={tower} />
     </defs>
     <g class="stars">{starsIn(26, W, 90).map(([cx, cy, size]) => <circle cx={cx} cy={cy} r={size} />)}</g>
-    <g class="rising"><circle class="glow" cx="330" cy="66" r="46" /><circle class="disc" cx="330" cy="66" r="24" /></g>
-    {hills.map(([d], i) => <path d={d} fill={`url(#hill-${i})`} />)}
+    <g class="rising"><circle class="glow" cx="372" cy="86" r="50" /><circle class="disc" cx="372" cy="86" r="26" /></g>
+    {temple.far && <g class="far" transform="translate(372 208)" set:html={temple.far()} />}
+    {hills.slice(0, 2).map(([d], i) => <path d={d} fill={`url(#hill-${i})`} />)}
+    {temple.land && <g class="temple" transform={place} set:html={temple.land()} />}
     <g class="wires">{wiresAlong(towers).map((wire) => <path d={wirePath(wire)} />)}</g>
+    <g class="temple" transform={place} set:html={temple.draw()} />
+    <path d={hills[2][0]} fill="url(#hill-2)" />
+    {temple.water && <path class="water" d="M214 211Q290 201 372 202T540 212Q460 227 372 227T214 211Z" />}
     {towers.map((place, i) => <use href="#tower" class:list={['tower', i > 0 && 'distant']} transform={placeTower(place)} />)}
   </svg>
 </div>

@@ -8,7 +8,7 @@ Everything visitors read is in `src/content/`.
 
 | To change | Edit |
 | --- | --- |
-| Home page line, verse, words for the six seasons, profile links, email | `home.md` |
+| Home page line (`heading`), the line under the wire (`bridge`), verse, words for the six seasons, profile links, email | `home.md` |
 | About page and photo | `about.md` |
 | Books you're reading | `reading.md` |
 | Posts and tutorials | a file in `writing/` |
@@ -33,11 +33,39 @@ git push
 
 Projects and publications work the same way. A section joins the menu when it has its first published entry. To add a whole new page, put a file such as `teaching.md` directly in `src/content/`, with a `title` and `description`.
 
+### Temples behind the pages
+
+Each part of the site has a feat of Hindu temple engineering behind it, drawn in faint lines, with a caption at the foot of the page. The drawings and captions are in `src/lib/temples.ts`. They are geometry, not photographs, so nobody else owns them. They are simplified and not to scale.
+
+| Page | Drawing | Name in the code |
+| --- | --- | --- |
+| Home | Spire at Khajuraho, also seen by the river in the landscape | `spire` |
+| Projects | Stepped tank at Modhera | `tank` |
+| Writing | Iron pillar of Delhi | `pillar` |
+| Publications | Tower at Thanjavur | `tower` |
+| Sanskrit | The square of 64 | `plan` |
+| Topics | Wheel at Konark | `wheel` |
+| About, Reading and others | Corridor at Rameswaram | `corridor` |
+
+To give a section another drawing, change its `temple` in `src/lib/content.ts`. To make them all fainter or stronger, change `opacity` under `.backdrop` in `global.css`. Check any date or number in two sources before you write it.
+
+### Temples on the horizon
+
+At the foot of every page but home, the sun or moon comes up behind a great temple, with a short caption. Each temple is one file in `src/content/temples/`: its name, place, caption, drawing and sources.
+
+- **Who goes where.** The site deals the temples out like a shuffled deck, and shuffles again each day you publish. Every tab and topic gets a temple of its own, and a page inside a tab never shows the same one as the tab. With more pages than temples, some do come round again deeper in the site.
+- **Keep one in place.** Add `page: /about/` to a temple's file. It then shows there and nowhere else. Two are fixed now: Pashupatinath on About, and Bijli Mahadev, the temple of lightning, on Electromagnetic transients. Delete the line to let it wander.
+- **Add a temple.** Copy `temples/_template.md`. Its `drawing` is one of the names in `src/lib/skylines.ts`. A temple with a shape of its own needs a new drawing there.
+- **Keep it true.** Say only what two good sources agree on, list them under `sources`, and leave out disputed numbers. For temples that were attacked, say what happened, when, and who rebuilt. Then nobody can argue with the page.
+
+The Himalaya stands behind the temples that belong to it, and Machapuchare behind the home page landscape. In the rainy season the clouds hide the snows, as they do in life.
+
 ### Add a Sanskrit verse
 
 Copy `sanskrit/_template.md` and fill it in: the verse, how to read it, its meaning, and each word. A line or two of your own is enough; the verse should do the talking. To rename the section, change its `label` in `src/lib/content.ts`.
 
 - **Check it twice.** Compare the text and meaning with two published sources, and link to both. AI tools make convincing mistakes in Sanskrit.
+- **Say where help came from.** The line about AI on every Sanskrit page is `aiNote` in `src/lib/content.ts`. Change it if the way you work changes.
 - **Write the meaning yourself.** The old texts are free to use, but modern translations, commentaries and recordings often aren't.
 - **Go slowly.** One good verse a month is plenty.
 
@@ -87,6 +115,19 @@ Keep images in `src/assets/`. The path above is for a file inside `writing/`, `p
 
 A line containing only `---` becomes a ॥ divider.
 
+To fold a long part away, as on the About page, wrap it like this. Visitors open it with a click, and search engines still read it. Keep the blank lines:
+
+```md
+<details>
+<summary><h2>Education</h2></summary>
+
+Your Markdown goes here.
+
+</details>
+```
+
+Links to the previous and next entry appear by themselves at the foot of each entry.
+
 ## Part 2: How the site works
 
 Astro runs once, reads your Markdown, and writes plain HTML files into `dist/`. Visitors only ever receive those files. If you know Rust, think of it as a compile step: checks happen at build time, and nothing of Astro runs in production.
@@ -100,10 +141,14 @@ Astro runs once, reads your Markdown, and writes plain HTML files into `dist/`. 
 | `src/layouts/` | The frame around every page: `<head>`, header, footer |
 | `src/components/` | Reusable pieces |
 | `src/lib/tower.ts` | The outline of the tower, your mark |
+| `src/lib/temples.ts`, `src/components/Backdrop.astro` | The temple drawings behind the pages, and their captions |
 | `src/components/Seasons.astro` | The landscape on the home page: everything that stands still |
-| `src/components/Horizon.astro` | The power line at the foot of the other pages. The sun or moon rises as you read. |
+| `src/lib/skylines.ts` | The drawings of the temples on the horizon |
+| `src/lib/horizons.ts` | Decides which page gets which temple |
+| `wrangler.jsonc` | Tells Cloudflare to publish the `dist` folder. Without it the build on Cloudflare fails. |
+| `src/components/Horizon.astro` | The power line and temple at the foot of the other pages. The sun or moon rises as you read. |
 | `src/lib/landscape.ts` | Hills, wires and stars, shared by both landscapes |
-| `src/lib/waves.ts`, `src/components/Wave.astro` | The curves on the topic pages: the equations, and the drawing |
+| `src/lib/waves.ts`, `src/components/Wave.astro` | The curves on the topic pages and the home page wire: the equations, and the drawing |
 | `public/wind.js` | The landscape again: everything that moves, including the animals. It stays still for visitors who ask for less motion. |
 | `src/lib/seasons.ts` | Works out which season it is |
 | `src/styles/global.css` | The whole Kalidas theme |
@@ -126,7 +171,7 @@ Do these on a branch (`git switch -c practice`) with `npm run dev` running.
 1. **Content:** change a sentence in `home.md` and watch the page update.
 2. **Checks:** misspell `title` as `titel` in a post, run `npm run build`, and read the error. Then fix it.
 3. **CSS:** in `global.css`, change `--ochre`. The first colour in `light-dark()` is for light mode, the second for dark.
-4. **Components:** in `src/pages/index.astro`, move `<Timescales />` below the verse, look at the result, then move it back.
+4. **Components:** in `src/pages/index.astro`, move `<Timescales curves />` below the verse, look at the result, then move it back.
 5. **Drawing:** in `Seasons.astro`, add another `[x, ground, height]` to `towers` and watch the power line grow.
 6. **Engineering:** in `src/lib/waves.ts`, change the inertia or the droop in `frequency` and watch how far the frequency falls.
 7. **Schema:** add an optional `readingTime` field in `content.config.ts`, then display it in `src/pages/[section]/[id].astro`.

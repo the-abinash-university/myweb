@@ -1,6 +1,6 @@
 ---
-title: Effective Grounding for Inverter-Based Resources — DistribuTECH 2026
-description: DistribuTECH 2026 presentation on effective grounding challenges and solutions for inverter-based resources, with advanced modelling.
+title: Effective grounding for inverter-based resources
+description: Challenges, solutions and advanced modelling. A presentation at DistribuTECH 2026.
 topics: [electromagnetic-transients, protection-and-control]
 publicationUrl: https://www.distributech.com/
 ---

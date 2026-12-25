@@ -16,6 +16,32 @@ export const ridge = (width: number, bottom: number, base: number, height: numbe
   return `${d}V${bottom}Z`;
 };
 
+// Snow peaks. "line" lists peaks and saddles by turns, starting with a saddle:
+// [x, y]. Gives the rock, its snow, and the side of each peak in shadow.
+export const snows = (line: readonly (readonly [number, number])[], snowline: number, bottom: number) => {
+  const rough = (x: number) => Math.sin(x * 1.7) * 0.5 + Math.sin(x * 0.61 + 2) * 0.5;
+  const crest = line.slice(1).flatMap(([x2, y2], i) => {
+    const [x1, y1] = line[i];
+    const steps = Math.max(2, Math.round(Math.abs(x2 - x1) / 7));
+    return Array.from({ length: steps }, (_, k) => {
+      const t = k / steps;
+      const steep = (i % 2 ? 1 - (1 - t) ** 1.35 : t ** 1.35); // peaks are sharper than saddles
+      return [x1 + (x2 - x1) * t, y1 + (y2 - y1) * steep + (k ? rough(x1 + k * 7) * 3 : 0)];
+    });
+  }).concat([[...line[line.length - 1]]]);
+  const text = (points: number[][]) => 'M' + points.map(([x, y]) => `${r(x)} ${r(y)}`).join('L');
+  const under = crest.map(([x, y]) => [x, Math.max(y, snowline + 9 * Math.sin(x * 0.17) + 6 * Math.sin(x * 0.39 + 1) + 2 * rough(x))]);
+  const shade = line.flatMap(([x, y], i) => {
+    if (i % 2 === 0) return [];
+    const [x2, y2] = line[i + 1];
+    if (y2 - y < 20) return []; // too low to cast one
+    const face = crest.filter(([cx]) => cx >= x && cx <= x2);
+    const foot = y2;
+    return [text([...face, [x2, foot], [x + (x2 - x) * 0.45, y + (foot - y) * 0.86], [x + (x2 - x) * 0.5, y + (foot - y) * 0.62], [x + (x2 - x) * 0.12, y + (foot - y) * 0.46], [x + (x2 - x) * 0.17, y + (foot - y) * 0.24]]) + 'Z'];
+  }).join('');
+  return { rock: `${text(crest)}V${bottom}H${line[0][0]}Z`, snow: text([...crest, ...under.reverse()]) + 'Z', shade };
+};
+
 // A tower is [centre, ground, height].
 export type Tower = readonly [number, number, number];
 

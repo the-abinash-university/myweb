@@ -1,6 +1,6 @@
 ---
 title: How should utilities divide network upgrade costs?
-description: Paper on how utilities should divide network upgrade costs, available through IEEE Xplore.
+description: A paper on IEEE Xplore.
 topics: [grid-planning]
 publicationUrl: https://ieeexplore.ieee.org/document/10547486
 ---

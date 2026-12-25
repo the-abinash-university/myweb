@@ -8,11 +8,11 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { getHome } from '../lib/content';
 
 const home = await getHome();
-const { heading, title, name, description, links, verse, seasons, knowsAbout } = home.data;
+const { heading, bridge, title, name, description, links, verse, seasons, knowsAbout } = home.data;
 const { Content } = await render(home);
 ---
 
-<SiteLayout description={description} horizon={false}>
+<SiteLayout description={description} horizon={false} temple="spire">
   <JsonLd
     data={{
       '@type': 'Person',
@@ -31,7 +31,8 @@ const { Content } = await render(home);
     <Content />
   </section>
 
-  <Timescales />
+  <Timescales curves />
+  {bridge && <p class="bridge">{bridge}</p>}
 
   <div class="plate">
     <figure>
