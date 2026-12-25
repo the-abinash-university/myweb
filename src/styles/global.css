@@ -302,10 +302,10 @@ a:hover { text-decoration-thickness: 2px; }
 /* The sun by day; the moon and stars by night */
 :is(.scene, .horizon) { --sun: var(--ochre); }
 [data-season='sharad'] .horizon, [data-season='shishira'] .horizon, .scene .sharad, .scene .shishira { --sun: #d8842f; }
-:is(.scene, .horizon) .glow { fill: light-dark(var(--sun), transparent); opacity: 0.1; }
+:is(.scene, .horizon) .glow { fill: light-dark(var(--sun), #f3ecd9); opacity: 0.1; }
 :is(.scene, .horizon) .disc { fill: light-dark(color-mix(in oklab, var(--sun) 55%, var(--paper)), transparent); }
 .scene .day { fill: light-dark(color-mix(in oklab, var(--sun) 55%, var(--paper)), transparent); }
-:is(.scene, .horizon) .moon { fill: light-dark(transparent, #f3ecd9); }
+:is(.scene, .horizon) :is(.moon, .full-moon) { fill: light-dark(transparent, #f3ecd9); }
 :is(.scene, .horizon) .stars { fill: light-dark(transparent, #f3ecd9); opacity: 0.7; }
 :root:has([value='varsha']:checked) .stars { display: none; }
 .scene .cloud { fill: color-mix(in oklab, var(--green) 24%, var(--paper)); }

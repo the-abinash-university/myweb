@@ -67,11 +67,11 @@ const stars = starsIn(46, W, 190).filter(([x, y]) => Math.hypot(x - 380, (y - 14
       {/* In dark mode the sun becomes the moon, and the stars come out. */}
       <g class="stars">{stars.map(([cx, cy, size]) => <circle cx={cx} cy={cy} r={size} />)}</g>
       <g class="ritu vasanta">
-        <circle class="glow" cx="372" cy="122" r="58" /><circle class="disc" cx="372" cy="122" r="26" /><path class="moon" transform="translate(0 12)" d="M384 74a36 36 0 1 0 22 62a30 30 0 1 1 -22 -62z" />
+        <circle class="glow" cx="372" cy="122" r="58" /><circle class="disc" cx="372" cy="122" r="26" /><circle class="full-moon" cx="372" cy="122" r="26" />
       </g>
       <g class="ritu grishma">
         <circle class="glow" cx="372" cy="118" r="128" /><circle class="glow" cx="372" cy="118" r="92" />
-        <circle class="disc" cx="372" cy="118" r="54" /><path class="moon" transform="translate(0 8)" d="M384 74a36 36 0 1 0 22 62a30 30 0 1 1 -22 -62z" />
+        <circle class="disc" cx="372" cy="118" r="54" /><circle class="full-moon" cx="372" cy="118" r="54" />
       </g>
       <g class="ritu varsha">
         <path class="cloud pale" d="M-20 0H884V62Q850 96 800 78Q760 112 700 86Q650 118 590 88Q540 120 478 90Q420 122 360 92Q300 126 240 92Q180 116 130 84Q70 108 -20 70Z" />
@@ -79,11 +79,11 @@ const stars = starsIn(46, W, 190).filter(([x, y]) => Math.hypot(x - 380, (y - 14
       </g>
       <g class="ritu sharad">
         <circle class="glow" cx="372" cy="112" r="86" /><circle class="glow" cx="372" cy="112" r="62" />
-        <circle class="disc" cx="372" cy="112" r="42" /><path class="moon" transform="translate(0 2)" d="M384 74a36 36 0 1 0 22 62a30 30 0 1 1 -22 -62z" />
+        <circle class="disc" cx="372" cy="112" r="42" /><circle class="full-moon" cx="372" cy="112" r="42" />
       </g>
       <g class="ritu hemanta">
         <circle class="glow" cx="386" cy="186" r="104" /><circle class="glow" cx="386" cy="186" r="74" />
-        <circle class="disc" cx="386" cy="186" r="44" /><path class="moon" transform="translate(14 76)" d="M384 74a36 36 0 1 0 22 62a30 30 0 1 1 -22 -62z" />
+        <circle class="disc" cx="386" cy="186" r="44" /><circle class="full-moon" cx="386" cy="186" r="44" />
       </g>
       <g class="ritu shishira">
         <circle class="glow day" cx="386" cy="150" r="66" /><circle class="disc day" cx="386" cy="150" r="32" />
