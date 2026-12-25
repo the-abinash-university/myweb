@@ -13,6 +13,7 @@ import { seasonOn, type SeasonId } from '../lib/seasons';
 import { fishtail, pagoda } from '../lib/skylines';
 import { templeInLandscape } from '../lib/temples';
 import { tower } from '../lib/tower';
+import WinterFire from './WinterFire.astro';
 
 interface Props {
   seasons: { id: SeasonId; sanskrit: string; name: string; note?: string }[];
@@ -50,6 +51,11 @@ const animals = {
 } as const;
 
 const stars = starsIn(46, W, 190).filter(([x, y]) => Math.hypot(x - 380, (y - 140) / 1.4) > 66); // none in front of the moon
+
+// Where the moon hangs, so its light can fall on the river below.
+const moon = { vasanta: [286, 14], grishma: [296, 20], sharad: [282, 17], hemanta: [292, 16], shishira: [295, 10] } as const;
+// Each glint is [start from the moon's centre, width], in halves of the moon's reflection.
+const glints = [[-0.95, 0.9], [-0.05, 1.25], [-1.15, 0.75], [0.1, 1.05], [-0.8, 1.35], [-0.15, 0.6]] as const;
 ---
 
 <figure class="seasons">
@@ -105,7 +111,19 @@ const stars = starsIn(46, W, 190).filter(([x, y]) => Math.hypot(x - 380, (y - 14
           <path d={d} fill={`url(#hill-${i})`} />
         </>
       ))}
-      <path class="water" d="M402 352C452 358 470 364 420 374S300 388 350 402S470 424 330 470H520C560 430 470 408 420 398S420 384 462 374S480 356 402 352Z" />
+      <path class="water" d="M302 360C284 370 262 380 262 390C250 398 248 406 250 415C242 424 240 432 242 440C238 450 232 460 232 470H366C360 458 354 448 352 440C352 430 344 422 340 415C340 404 332 396 326 390C322 378 318 368 316 360Z" />
+      {Object.entries(moon).map(([id, [x, half]]) => (
+        <g class:list={['ritu', id]}>
+          <ellipse class="moon-water-glow" cx={x} cy="432" rx={half + 16} ry="11" />
+          <g class="moon-water">
+            {glints.map(([from, width], i) => (
+              <rect x={x + half * from} y={418.5 + i * 4.4} width={half * width} height={i % 2 ? 1.6 : 1.9} rx="0.9" />
+            ))}
+          </g>
+        </g>
+      ))}
+      <g class="ritu hemanta"><WinterFire /></g>
+      <g class="ritu shishira"><WinterFire /></g>
 
       <g class="wires">
         {wires.map((wire) => (
