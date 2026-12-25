@@ -332,20 +332,7 @@ a:hover { text-decoration-thickness: 2px; }
 .moon-water-glow { fill: light-dark(transparent, #f3ecd9); opacity: 0.16; }
 .moon-water { fill: light-dark(transparent, #f3ecd9); opacity: 0.86; animation: glint 4.5s ease-in-out infinite alternate; }
 @keyframes glint { from { opacity: 0.55; } to { opacity: 0.9; } }
-/* A little outdoor fire on winter nights */
-.winter-fire { opacity: 0; transition: opacity 0.5s; }
-:root[data-theme='dark'] .winter-fire { opacity: 1; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .winter-fire { opacity: 1; } }
-.winter-fire .fire-glow { fill: #f0a04b; opacity: 0.16; }
-.winter-fire .fire-stone { fill: #3b342c; }
-.winter-fire .fire-log { fill: none; stroke: #6b4a2c; stroke-width: 2.4; stroke-linecap: round; }
-.winter-fire .fire-flame { transform-box: fill-box; transform-origin: 50% 100%; }
-.winter-fire .fire-flame.outer { fill: #f0903a; animation: flicker 1.3s ease-in-out infinite alternate; }
-.winter-fire .fire-flame.inner { fill: #ffe0a3; animation: flicker 0.9s ease-in-out infinite alternate-reverse; }
-.winter-fire .fire-spark { fill: #ffe0a3; opacity: 0.9; animation: ember 2.4s ease-in-out infinite alternate; }
-@keyframes flicker { from { transform: scale(0.96, 0.94); } to { transform: scale(1.04, 1.08); } }
-@keyframes ember { from { opacity: 0.35; } to { opacity: 0.95; } }
-@media (prefers-reduced-motion: reduce) { .moon-water, .winter-fire .fire-flame, .winter-fire .fire-spark { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .moon-water { animation: none; } }
 /* The sun by day; the moon and stars by night */
 :is(.scene, .horizon) { --sun: var(--ochre); }
 [data-season='sharad'] .horizon, [data-season='shishira'] .horizon, .scene .sharad, .scene .shishira { --sun: #d8842f; }
