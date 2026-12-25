@@ -1,46 +1,24 @@
-# Personal site
+# abinashchaudhary.com
 
-A portfolio, side-project, and writing site built with Astro, inspired by the typography and earthy palette of [Astro Cactus](https://github.com/chrismwilliams/astro-theme-cactus).
-
-## Get started
+Personal site of Abinash Chaudhary: power systems, projects, writing and publications. Built with [Astro](https://astro.build/). All content is Markdown in `src/content/`.
 
 ```sh
-npm install
-npm run dev
+npm install      # once
+npm run dev      # preview at http://localhost:4321, drafts included
+npm run build    # build the real site into dist/, drafts excluded
 ```
 
-Build the static site with `npm run build`; preview the build locally with `npm run preview`.
+**New here, or coming back after a while? Read [GUIDE.md](GUIDE.md).**
 
-## Personalize the site
+## Credits
 
-- Edit `src/data/site.ts` to update your name, introduction, email, résumé path, and social profile URLs.
-- Edit the CV directly in `src/pages/cv.md`. The `/cv/` page renders that Markdown, has a shareable link and a Print / Save as PDF button, and is currently excluded from search because its content is a sample. PDF printouts carry a repeated `abinashchaudhary.com` watermark.
-- Edit the About page experience, leadership, business development, and tools content in `src/content/about.md`. The About page renders this Markdown directly.
-- Add your photo to `src/assets/profile/` to replace the About page placeholder automatically. Supported formats are AVIF, GIF, JPEG, PNG, SVG, and WebP. When there are multiple images, a non-placeholder filename is chosen alphabetically; keep just one personal photo in that folder for a predictable result. Leave `profile-placeholder.svg` in place as the fallback.
-- To replace the transmission-line hero illustration with a photo, add one AVIF, GIF, JPEG, PNG, SVG, or WebP image to `src/assets/hero/`. The site will use it automatically, with a subtle rustic finish; remove it to restore the built-in illustration. If there are several images, the alphabetically first filename is used.
-- Page headers use simple, transparent power-system line diagrams (transmission, wind, solar, batteries, control blocks, and hydro/rotating machinery). They are decorative and are applied automatically to the built-in pages and Markdown pages using the standard layouts.
-- Add Markdown articles or blog posts under `src/pages/posts/`. Each file becomes a page, is automatically listed on `/blog/`, and is added to the sitemap; the home page previews the three newest. Use `layout: ../../layouts/BlogPostLayout.astro` and include a specific `title`, `pubDate`, unique `description`, and relevant `tags` in frontmatter. Finished posts are indexable by default.
-- Add side-project Markdown pages under `src/pages/side-projects/`. Each project becomes a page, is automatically listed on `/side-projects/`, and is added to the sitemap; the home page previews up to three. Use `layout: ../../layouts/SideProjectLayout.astro` and a specific `title`, unique `description`, and relevant `tags`. Describe the project's purpose, your contribution, technologies, and verified outcomes; distinguish personal or academic work from professional work.
-- Add tutorial Markdown files under `src/pages/tutorials/`. Each tutorial becomes an indexable page, is automatically listed at `/tutorials/`, and is added to the sitemap; the home page previews the three newest. Use `layout: ../../layouts/TutorialLayout.astro` and include a specific `title`, `pubDate`, unique `description`, and relevant `tags`.
-- Add publication and presentation Markdown files under `src/pages/publications/`. Each file becomes a detail page, is listed on `/publications/`, and is added to the sitemap. Use `layout: ../../layouts/PublicationLayout.astro`, a specific title and description, and an optional `publicationUrl` in frontmatter. Add links or details in the Markdown body. To offer a presentation PDF, place it in `public/publications/` and link it with a site-root path such as `[Read the presentation (PDF)](/publications/dtech-presentation.pdf)`.
-- Images in Markdown posts, tutorials, side projects, and the CV automatically scale to fit their content column. Use standard Markdown image syntax and paths relative to the Markdown file, for example `![Relay connection](../../assets/session_1_images/PC_Design_Challenge_1_ac_conn_high_level.png)` from a post, tutorial, or side-project Markdown file.
-- Use standard Markdown `**bold**` and `*italic*` for emphasis, or wrap text in `==double equals==` to display a colored highlight.
-- The theme toggle follows the visitor's system preference until they choose a theme, then remembers their choice in local storage. Light mode uses warm book-paper colors; dark mode uses a deeper forest palette.
-- All standard pages use shared canonical URLs, page-specific descriptions, Open Graph/social-sharing metadata, and the sitemap. Article, tutorial, publication, project, and homepage structured data is generated by their layouts. New Markdown pages use these features automatically when they use the matching layout and include their SEO frontmatter; no per-article code changes are needed.
-- The build generates `sitemap-index.xml` and `robots.txt`; submit `https://abinashchaudhary.com/sitemap-index.xml` in Google Search Console to help Google discover new pages. Pages with `noindex: true` remain excluded from search by their robots metadata. Write accurate, useful content and natural titles/descriptions; search visibility and ranking are determined by Google and cannot be guaranteed by metadata alone.
-
-For an article or blog post, create a Markdown file such as `src/pages/posts/my-topic.md`:
-
-```md
----
-layout: ../../layouts/BlogPostLayout.astro
-title: A specific, descriptive article title
-pubDate: 2026-10-18
-description: A concise, original summary of this article and what readers will learn.
-tags: [power systems, electrical utilities]
----
-
-Write the complete article here using Markdown headings, links, lists, images, and emphasis.
-```
-
-Use the same frontmatter-only workflow for tutorials in `src/pages/tutorials/` with `layout: ../../layouts/TutorialLayout.astro` and projects in `src/pages/side-projects/` with `layout: ../../layouts/SideProjectLayout.astro`. For publications, use `src/pages/publications/` and `layout: ../../layouts/PublicationLayout.astro`. The matching layout supplies SEO metadata and structured data, and the build discovers each new Markdown page automatically.
+- Fonts: [Alegreya](https://github.com/huertatipografica/Alegreya) and [Tiro Devanagari Sanskrit](https://github.com/TiroTypeworks/Indigo), both under the SIL Open Font License. The licenses are in `src/assets/fonts/`.
+- The plants of the six seasons are by Govindoo, a 19th-century Indian botanical artist. They were published in R. H. Beddome's *Flora Sylvatica* (dated 1873) and, for the lodhra's cousin, in Robert Wight's *Spicilegium Neilgherrense* (1854). All are out of copyright. Scans from Wikimedia Commons, cut out for this site:
+  - Spring: [Mangifera indica](https://commons.wikimedia.org/wiki/File:Mangifera_indica_Govindoo.jpg)
+  - Summer: [Stereospermum chelonoides](https://commons.wikimedia.org/wiki/File:Stereospermum_chelonoides_Govindoo.jpg)
+  - Rains: [Neolamarckia cadamba](https://commons.wikimedia.org/wiki/File:Neolamarckia_cadamba_Govindoo.jpg)
+  - Autumn: [Saraca indica](https://commons.wikimedia.org/wiki/File:Saraca_indica_Govindoo.jpg)
+  - Early winter: [Symplocos gardneriana](https://commons.wikimedia.org/wiki/File:Symplocos_gardneriana_Govindoo.jpg)
+  - Late winter: [Zizyphus jujuba](https://commons.wikimedia.org/wiki/File:Zizyphus_jujuba_Govindoo.jpg)
+- The verse on the home page is from Kālidāsa's *Mālavikāgnimitram* (public domain), with a translation written for this site.
+- An earlier version was inspired by the typography and palette of [Astro Cactus](https://github.com/chrismwilliams/astro-theme-cactus).

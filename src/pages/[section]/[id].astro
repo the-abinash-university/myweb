@@ -1,0 +1,75 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Date from '../../components/Date.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import Verse from '../../components/Verse.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { entriesIn, getHome, sectionNames, sections, type Section } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const lists = await Promise.all(sectionNames.map(entriesIn));
+  return lists.flat().map((entry) => ({
+    params: { section: sections[entry.collection].itemPath.replaceAll('/', ''), id: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<Section>;
+}
+const { entry } = Astro.props;
+const { title, description, pubDate, tags, draft } = entry.data;
+const publicationUrl = entry.collection === 'publications' ? entry.data.publicationUrl : undefined;
+const sanskrit = entry.collection === 'sanskrit' ? entry.data : undefined;
+const section = sections[entry.collection];
+const { Content } = await render(entry);
+const { name } = (await getHome()).data;
+const schemaType = {
+  writing: 'BlogPosting',
+  projects: 'CreativeWork',
+  publications: 'Article',
+  sanskrit: 'Article',
+};
+---
+
+<SiteLayout title={title} description={description} type="article">
+  <JsonLd
+    data={{
+      '@type': schemaType[entry.collection],
+      headline: title,
+      description,
+      datePublished: pubDate?.toISOString(),
+      author: { '@type': 'Person', name, url: Astro.site?.href },
+      mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+      sameAs: publicationUrl,
+      keywords: tags.length > 0 ? tags.join(', ') : undefined,
+    }}
+  />
+  <article>
+    <p class="meta"><a href={section.path}>{section.label}</a></p>
+    <h1>{title}{draft && <span class="draft">Draft</span>}</h1>
+    <p class="lede">{description}</p>
+    {(pubDate || tags.length > 0) && (
+      <p class="meta">
+        {pubDate && <Date date={pubDate} />}
+        {tags.length > 0 && <span>{tags.join(', ')}</span>}
+      </p>
+    )}
+    {publicationUrl && <p><a href={publicationUrl}>View publication</a></p>}
+    {sanskrit && <Verse {...sanskrit.verse} />}
+    {sanskrit && sanskrit.words.length > 0 && (
+      <section>
+        <h2>Word by word</h2>
+        <dl class="words">
+          {sanskrit.words.map(({ word, roman, meaning }) => (
+            <div>
+              <dt><span lang="sa">{word}</span> <i lang="sa-Latn">{roman}</i></dt>
+              <dd>{meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
+    <div class="prose"><Content /></div>
+  </article>
+</SiteLayout>

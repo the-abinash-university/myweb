@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { urlOf, type Section } from '../lib/content';
+import Date from './Date.astro';
+
+interface Props {
+  entries: CollectionEntry<Section>[];
+  heading?: 'h2' | 'h3';
+}
+const { entries, heading: Heading = 'h2' } = Astro.props;
+---
+
+<ul class="entries">
+  {entries.map((entry) => (
+    <li>
+      <Heading>
+        <a href={urlOf(entry)}>{entry.data.title}</a>
+        {entry.data.draft && <span class="draft">Draft</span>}
+      </Heading>
+      <p>{entry.data.description}</p>
+      {(entry.data.pubDate || entry.data.tags.length > 0) && (
+        <p class="meta">
+          {entry.data.pubDate && <Date date={entry.data.pubDate} />}
+          {entry.data.tags.length > 0 && <span>{entry.data.tags.join(', ')}</span>}
+        </p>
+      )}
+    </li>
+  ))}
+</ul>

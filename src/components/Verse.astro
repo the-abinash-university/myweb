@@ -1,0 +1,18 @@
+---
+interface Props {
+  lines: string[];
+  roman?: string[];
+  meaning: string;
+  source: string;
+}
+const { lines, roman, meaning, source } = Astro.props;
+---
+
+<figure class="verse">
+  <blockquote lang="sa">{lines.map((line) => <span>{line}</span>)}</blockquote>
+  {roman && <p class="roman" lang="sa-Latn">{roman.map((line) => <span>{line}</span>)}</p>}
+  <figcaption>
+    <p>{meaning}</p>
+    <cite>{source}</cite>
+  </figcaption>
+</figure>

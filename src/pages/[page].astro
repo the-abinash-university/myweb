@@ -1,0 +1,25 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { visiblePages } from '../lib/content';
+
+export async function getStaticPaths() {
+  return (await visiblePages()).map((page) => ({ params: { page: page.id }, props: { page } }));
+}
+
+interface Props {
+  page: CollectionEntry<'pages'>;
+}
+const { page } = Astro.props;
+const { title, description, photo, photoAlt } = page.data;
+const { Content } = await render(page);
+---
+
+<SiteLayout title={title} description={description}>
+  <h1>{title}</h1>
+  <div class="prose">
+    {photo && <Image class="portrait" src={photo} alt={photoAlt} width={220} densities={[1, 2]} loading="eager" />}
+    <Content />
+  </div>
+</SiteLayout>

@@ -1,0 +1,9 @@
+---
+title: 'Intro'
+pubDate: 2026-10-18
+description: Something to future.
+tags: [intro, pending posts]
+draft: true
+---
+
+--- I will post my writings in *future*. Working on few :).

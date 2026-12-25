@@ -1,6 +1,19 @@
-# Publications
+---
+title: About
+description: Licensed Professional Engineer with 7+ years in power systems, covering EMT simulations, protection, transmission and distribution planning, and software tools.
+photo: ../assets/profile/linkedin.jpeg
+photoAlt: Portrait of Abinash Chaudhary
+---
 
-[View all publications](/publications/)
+I am a licensed Professional Engineer (PE) with over seven years of experience in power systems engineering, passionate about electromagnetic phenomena, power system dynamics, and grid analysis. My experience spans electromagnetic transient (EMT) simulations, protection and control, and transmission and distribution planning. I am experienced in working with NERC standards and the requirements and practices of Independent System Operators (ISOs) and Regional Transmission Organizations (RTOs) across North America.
+
+I have conducted power system studies using industry-standard tools, including PSCAD, PSS®E, PowerWorld, PowerGem TARA, ASPEN OneLiner, CYME, Synergi, and Milsoft WindMil, and have experience developing power system models in RSCAD.
+
+Beyond power systems studies, I combine engineering expertise with software development to build custom tools, automate analyses, and streamline engineering workflows. I am proficient in Rust, C, C++, Python, and JavaScript, and enjoy applying computational methods and software solutions to complex engineering challenges.
+
+I hold a Master of Science in Electrical Engineering (MSEE), specializing in power systems, from the University of Houston, and a bachelor’s degree in Electrical Engineering from Pulchowk Campus, Institute of Engineering, Tribhuvan University, Nepal.
+
+In the age of AI, I'm trying to create a space where humans can learn and grow in knowledge. Feel free to reach out if you feel like collaborating!
 
 ## Highlights
 - 7+ years of experience.

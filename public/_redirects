@@ -1,0 +1,4 @@
+/tutorials/* /blog/ 301
+/tutorials /blog/ 301
+/cv/* /about/ 301
+/cv /about/ 301

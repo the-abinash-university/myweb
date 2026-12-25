@@ -1,269 +1,54 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
-import { personStructuredData, site } from '../data/site';
+import { render } from 'astro:content';
+import EntryList from '../components/EntryList.astro';
+import JsonLd from '../components/JsonLd.astro';
 import PowerSystemArt from '../components/PowerSystemArt.astro';
+import Seasons from '../components/Seasons.astro';
+import Verse from '../components/Verse.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { entriesIn, getHome, sectionNames, sections } from '../lib/content';
 
-const heroImages = Object.entries(
-  import.meta.glob<string>('../assets/hero/*.{avif,gif,jpg,jpeg,png,svg,webp}', {
-    eager: true,
-    query: '?url',
-    import: 'default',
-  }),
-).sort(([firstPath], [secondPath]) => firstPath.localeCompare(secondPath));
-const heroImage = heroImages[0]?.[1];
-
-interface TutorialFrontmatter {
-  title: string;
-  pubDate: string | Date;
-  description: string;
-  tags?: string[];
-}
-
-const allTutorials = Object.entries(
-  import.meta.glob<{ frontmatter: TutorialFrontmatter }>('./tutorials/*.md', { eager: true }),
-)
-  .map(([path, tutorial]) => ({
-    ...tutorial,
-    href: path.replace('./tutorials/', '/tutorials/').replace(/\.md$/, ''),
-  }))
-  .sort((a, b) => new Date(b.frontmatter.pubDate).valueOf() - new Date(a.frontmatter.pubDate).valueOf());
-const tutorials = allTutorials.slice(0, 3);
-
-interface ProjectFrontmatter {
-  title: string;
-  description: string;
-  tags?: string[];
-}
-
-const allProjects = Object.entries(
-  import.meta.glob<{ frontmatter: ProjectFrontmatter }>('./side-projects/*.md', { eager: true }),
-)
-  .map(([path, project]) => ({
-    ...project,
-    href: path.replace('./side-projects/', '/side-projects/').replace(/\.md$/, ''),
-  }));
-const projects = allProjects.slice(0, 3);
-
-interface PublicationFrontmatter {
-  title: string;
-  description: string;
-}
-
-const allPublications = Object.entries(
-  import.meta.glob<{ frontmatter: PublicationFrontmatter }>('./publications/*.md', { eager: true }),
-)
-  .map(([path, publication]) => ({
-    ...publication,
-    href: path.replace('./publications/', '/publications/').replace(/\.md$/, ''),
-  }))
-  .sort((a, b) => a.frontmatter.title.localeCompare(b.frontmatter.title));
-const publications = allPublications.slice(0, 3);
-
-interface PostFrontmatter {
-  title: string;
-  pubDate: string | Date;
-  description: string;
-  tags?: string[];
-}
-
-const allPosts = Object.entries(
-  import.meta.glob<{ frontmatter: PostFrontmatter }>('./posts/*.md', { eager: true }),
-)
-  .map(([path, post]) => ({
-    ...post,
-    href: path.replace('./posts/', '/posts/').replace(/\.md$/, ''),
-  }))
-  .sort((a, b) => new Date(b.frontmatter.pubDate).valueOf() - new Date(a.frontmatter.pubDate).valueOf());
-const posts = allPosts.slice(0, 3);
+const home = await getHome();
+const { heading, title, name, description, links, timescales, verse, seasons, knowsAbout } = home.data;
+const { Content } = await render(home);
+const lists = await Promise.all(
+  sectionNames.map(async (section) => ({ ...sections[section], entries: await entriesIn(section) })),
+);
 ---
 
-<SiteLayout title="Power Systems: Electromagnetics, P&C, Tools" description={site.description}>
-  <script
-    type="application/ld+json"
-    is:inline
-    set:html={JSON.stringify(personStructuredData).replace(/</g, '\\u003c')}
+<SiteLayout description={description}>
+  <JsonLd
+    data={{
+      '@type': 'Person',
+      name,
+      url: Astro.site?.href,
+      jobTitle: title,
+      description,
+      sameAs: links.map(({ url }) => url),
+      knowsAbout,
+    }}
   />
-  <section class="hero">
-    <p class="eyebrow"><span class="status-dot"></span> PROJECTS · TUTORIALS · TOOLS</p>
-    <h1><span>Power systems.</span></h1>
-    <p class="hero-copy">{site.homeIntroduction}</p>
-    <div class="hero-actions">
-      <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
-      <a class="text-link" href="/about/">Learn more about me <span aria-hidden="true">↗</span></a>
-      <a class="text-link" href="/blog/">Read my writing <span aria-hidden="true">↗</span></a>
-    </div>
-    <nav class="hero-socials" aria-label="Social profiles">
-      {site.socialLinks.map(({ label, href }) => (
-        <a href={href} target="_blank" rel="noopener noreferrer">{label}<span aria-hidden="true"> ↗</span></a>
-      ))}
-    </nav>
-    <div class="hero-stamp" aria-hidden="true">
-      {heroImage ? (
-        <img src={heroImage} alt="" width="480" height="600" />
-      ) : <PowerSystemArt variant="transmission" />}
-    </div>
+  <section class="intro">
+    <div class="pylon"><PowerSystemArt variant="transmission" /></div>
+    <h1>{heading}</h1>
+    <Content />
   </section>
 
-  <section class="content-section" id="projects">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">FUN &amp; ENGINEERING</p>
-        <h2>Side projects</h2>
-      </div>
-      <a class="section-index section-action" href="/side-projects/">ALL PROJECTS ↗</a>
-    </div>
-    {projects.length > 0 ? (
-      <div class="project-grid">
-        {projects.map((project, index) => (
-          <a class="project-card" href={project.href}>
-            <span class="project-number">0{index + 1}</span>
-            <h3>{project.frontmatter.title}<span aria-hidden="true"> ↗</span></h3>
-            <p>{project.frontmatter.description}</p>
-            <ul class="tag-list">
-              {project.frontmatter.tags?.map((tag) => <li>{tag}</li>)}
-            </ul>
-          </a>
-        ))}
-        {allProjects.length > projects.length && (
-          <a class="project-card project-more-card" href="/side-projects/">
-            <span class="project-number">MORE ↗</span>
-            <h3>More side projects</h3>
-            <p>Explore all side projects.</p>
-          </a>
-        )}
-      </div>
-    ) : (
-      <div class="empty-card">
-        <span class="empty-mark" aria-hidden="true">✳</span>
-        <div>
-          <h3>Projects will take shape here.</h3>
-          <p>Side projects and engineering notes will find a home here.</p>
-        </div>
-      </div>
-    )}
-  </section>
+  {timescales.length > 0 && (
+    <ol class="timescales">
+      {timescales.map(({ time, work }) => <li><strong>{time}</strong> {work}</li>)}
+    </ol>
+  )}
 
-  <section class="content-section" id="publications">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">PAPERS &amp; PRESENTATIONS</p>
-        <h2>Publications</h2>
-      </div>
-      <a class="section-index section-action" href="/publications/">ALL PUBLICATIONS ↗</a>
-    </div>
-    {publications.length > 0 ? (
-      <>
-        <div class="project-grid">
-          {publications.map((publication, index) => (
-            <a class="project-card" href={publication.href}>
-              <span class="project-number">0{index + 1}</span>
-              <h3>{publication.frontmatter.title}<span aria-hidden="true"> ↗</span></h3>
-              <p>{publication.frontmatter.description}</p>
-            </a>
-          ))}
-          {allPublications.length > publications.length && (
-            <a class="project-card project-more-card" href="/publications/">
-              <span class="project-number">MORE ↗</span>
-              <h3>More publications</h3>
-              <p>Browse all publications and presentations.</p>
-            </a>
-          )}
-        </div>
-        </>
-    ) : (
-      <div class="empty-card">
-        <span class="empty-mark" aria-hidden="true">✳</span>
-        <div>
-          <h3>Publications are on their way.</h3>
-          <p>Research and conference presentations will appear here.</p>
-        </div>
-      </div>
-    )}
-  </section>
+  {verse && <Verse {...verse} />}
 
-  <section class="content-section" id="tutorials">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">LEARN BY WORKING THROUGH EXAMPLES</p>
-        <h2>Tutorials</h2>
-      </div>
-      <a class="section-index section-action" href="/tutorials/">ALL TUTORIALS ↗</a>
-    </div>
-    {tutorials.length > 0 ? (
-      <div class="project-grid">
-        {tutorials.map((tutorial, index) => (
-          <a class="project-card" href={tutorial.href}>
-            <time class="project-number" datetime={new Date(tutorial.frontmatter.pubDate).toISOString()}>
-              {new Date(tutorial.frontmatter.pubDate).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}
-            </time>
-            <h3>{tutorial.frontmatter.title}<span aria-hidden="true"> ↗</span></h3>
-            <p>{tutorial.frontmatter.description}</p>
-            {(tutorial.frontmatter.tags?.length ?? 0) > 0 && (
-              <ul class="tag-list">
-                {tutorial.frontmatter.tags?.map((tag) => <li>{tag}</li>)}
-              </ul>
-            )}
-          </a>
-        ))}
-        {allTutorials.length > tutorials.length && (
-          <a class="project-card project-more-card" href="/tutorials/">
-            <span class="project-number">MORE ↗</span>
-            <h3>More tutorials</h3>
-            <p>Browse all tutorials and learning notes.</p>
-          </a>
-        )}
-      </div>
-    ) : (
-      <div class="empty-card">
-        <span class="empty-mark" aria-hidden="true">✳</span>
-        <div>
-          <h3>Tutorials are on their way.</h3>
-          <p>Add Markdown tutorials to share practical notes and examples.</p>
-        </div>
-      </div>
-    )}
-  </section>
+  {lists.filter(({ entries }) => entries.length > 0).map(({ label, path, entries }) => (
+    <section class="home-section">
+      <h2>{label}</h2>
+      <EntryList entries={entries.slice(0, 3)} heading="h3" />
+      {entries.length > 3 && <p><a href={path}>All {label.toLowerCase()}</a></p>}
+    </section>
+  ))}
 
-  <section class="content-section" id="writing">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">THOUGHTS, NOTES &amp; OCCASIONAL RABBIT HOLES</p>
-        <h2>Writing</h2>
-      </div>
-      <a class="section-index section-action" href="/blog/">ALL WRITING ↗</a>
-    </div>
-    {posts.length > 0 ? (
-      <div class="project-grid">
-        {posts.map((post, index) => (
-          <a class="project-card" href={post.href}>
-            <time class="project-number" datetime={new Date(post.frontmatter.pubDate).toISOString()}>
-              {new Date(post.frontmatter.pubDate).toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}
-            </time>
-            <h3>{post.frontmatter.title}<span aria-hidden="true"> ↗</span></h3>
-            <p>{post.frontmatter.description}</p>
-            {(post.frontmatter.tags?.length ?? 0) > 0 && (
-              <ul class="tag-list">
-                {post.frontmatter.tags?.map((tag) => <li>{tag}</li>)}
-              </ul>
-            )}
-          </a>
-        ))}
-        {allPosts.length > posts.length && (
-          <a class="project-card project-more-card" href="/blog/">
-            <span class="project-number">MORE ↗</span>
-            <h3>More writing</h3>
-            <p>Read all notes and articles.</p>
-          </a>
-        )}
-      </div>
-    ) : (
-      <div class="empty-card">
-        <span class="empty-mark" aria-hidden="true">✳</span>
-        <div>
-          <h3>Words in progress.</h3>
-          <p>New writing will appear here.</p>
-        </div>
-      </div>
-    )}
-  </section>
+  {seasons && <Seasons seasons={seasons.list} source={seasons.source} />}
 </SiteLayout>

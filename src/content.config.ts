@@ -1,0 +1,85 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { seasonIds } from './lib/seasons';
+
+// Files starting with "_" (such as _template.md) are ignored.
+const markdownIn = (folder: string) =>
+  glob({ base: `./src/content/${folder}`, pattern: ['*.md', '!_*.md'] });
+
+// strictObject makes the build fail on a misspelled field, so "drafts: true"
+// can't publish something by accident.
+const entry = z.strictObject({
+  title: z.string().min(1),
+  description: z.string().min(1),
+  pubDate: z.coerce.date().optional(),
+  tags: z.array(z.string()).default([]),
+  draft: z.boolean().default(false),
+});
+
+const verse = z.strictObject({
+  lines: z.array(z.string()),
+  meaning: z.string(),
+  source: z.string(),
+});
+
+export const collections = {
+  writing: defineCollection({
+    loader: markdownIn('writing'),
+    schema: entry.extend({ pubDate: z.coerce.date() }),
+  }),
+  projects: defineCollection({ loader: markdownIn('projects'), schema: entry }),
+  publications: defineCollection({
+    loader: markdownIn('publications'),
+    schema: entry.extend({ publicationUrl: z.url().optional() }),
+  }),
+  sanskrit: defineCollection({
+    loader: markdownIn('sanskrit'),
+    schema: entry.extend({
+      verse: verse.extend({ roman: z.array(z.string()) }),
+      words: z
+        .array(z.strictObject({ word: z.string(), roman: z.string(), meaning: z.string() }))
+        .default([]),
+    }),
+  }),
+  home: defineCollection({
+    loader: glob({ base: './src/content', pattern: 'home.md' }),
+    schema: z.strictObject({
+      heading: z.string(),
+      title: z.string(),
+      name: z.string(),
+      description: z.string(),
+      email: z.union([z.email(), z.literal('')]).default(''),
+      links: z.array(z.strictObject({ label: z.string(), url: z.url() })),
+      timescales: z.array(z.strictObject({ time: z.string(), work: z.string() })).default([]),
+      verse: verse.optional(),
+      seasons: z
+        .strictObject({
+          source: z.string(),
+          list: z.array(
+            z.strictObject({
+              id: z.enum(seasonIds),
+              sanskrit: z.string(),
+              name: z.string(),
+              line: z.string(),
+              plant: z.string(),
+            }),
+          ),
+        })
+        .optional(),
+      knowsAbout: z.array(z.string()).default([]),
+    }),
+  }),
+  // about.md, reading.md and any other page placed directly in src/content/.
+  pages: defineCollection({
+    loader: glob({ base: './src/content', pattern: ['*.md', '!home.md', '!_*.md'] }),
+    schema: ({ image }) =>
+      z.strictObject({
+        title: z.string(),
+        description: z.string(),
+        photo: image().optional(),
+        photoAlt: z.string().default(''),
+        draft: z.boolean().default(false),
+      }),
+  }),
+};
