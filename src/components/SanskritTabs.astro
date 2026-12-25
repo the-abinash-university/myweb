@@ -1,0 +1,11 @@
+---
+interface Props {
+  current: 'verses' | 'temples';
+}
+const { current } = Astro.props;
+---
+
+<nav class="sanskrit-tabs" aria-label="Sanskrit">
+  <a href="/sanskrit/" aria-current={current === 'verses' ? 'page' : undefined}>Verses</a>
+  <a href="/sanskrit/temples/" aria-current={current === 'temples' ? 'page' : undefined}>Temples</a>
+</nav>

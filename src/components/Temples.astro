@@ -6,8 +6,7 @@ import { getCollection } from 'astro:content';
 const temples = (await getCollection('temples')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<section class="temples" aria-labelledby="temples-heading">
-  <h2 id="temples-heading">Temples</h2>
+<section class="temples" aria-label="Temples">
   <p class="temples-lede">Temples of stone, brick and wood, from India, Nepal, Cambodia, Indonesia, Trinidad and the United States. Every photograph is freely licensed, and its credit sits beneath it.</p>
   <ul class="temple-cards">
     {temples.map(({ data }) => (

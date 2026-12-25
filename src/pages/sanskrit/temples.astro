@@ -1,0 +1,15 @@
+---
+import SanskritTabs from '../../components/SanskritTabs.astro';
+import Temples from '../../components/Temples.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Temples"
+  description="Temples of stone, brick and wood, from India, Nepal, Cambodia, Indonesia, Trinidad and the United States, with freely licensed photographs and brief notes."
+  temple="plan"
+>
+  <h1>Temples</h1>
+  <SanskritTabs current="temples" />
+  <Temples />
+</SiteLayout>

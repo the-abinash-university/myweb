@@ -231,7 +231,11 @@ a:hover { text-decoration-thickness: 2px; }
 .tool-cards .meta { margin-top: 0.75rem; }
 
 /* Temples under Sanskrit: freely licensed photographs, brief notes and credits */
-.temples { margin-top: 4rem; }
+.temples { margin-top: 2rem; }
+.sanskrit-tabs { display: flex; gap: 1.5rem; margin: 0 0 2rem; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
+.sanskrit-tabs a { padding: 0.25rem 0 0.5rem; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; }
+.sanskrit-tabs a:hover { color: var(--ochre); }
+.sanskrit-tabs a[aria-current] { color: var(--ochre); border-color: var(--ochre); }
 .temples-lede { color: var(--muted); }
 .temple-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2rem 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .temple-cards figure { margin: 0; }

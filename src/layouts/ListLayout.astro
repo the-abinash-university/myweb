@@ -1,6 +1,6 @@
 ---
 import EntryList from '../components/EntryList.astro';
-import Temples from '../components/Temples.astro';
+import SanskritTabs from '../components/SanskritTabs.astro';
 import ToolList from '../components/ToolList.astro';
 import { entriesIn, sections, type Section } from '../lib/content';
 import SiteLayout from './SiteLayout.astro';
@@ -20,6 +20,6 @@ const entries = await entriesIn(section);
   <h1>{label}{nativeLabel && ' '}{nativeLabel && <span class="native" lang="sa">{nativeLabel}</span>}</h1>
   <p class="lede">{lede}</p>
   {aiNote && <p class="aside">{aiNote}</p>}
+  {section === 'sanskrit' && <SanskritTabs current="verses" />}
   {entries.length > 0 ? (section === 'tools' ? <ToolList entries={entries} /> : <EntryList entries={entries} leaves={section === 'sanskrit'} />) : <p>Nothing published here yet.</p>}
-  {section === 'sanskrit' && <Temples />}
 </SiteLayout>
