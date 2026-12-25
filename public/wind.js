@@ -199,6 +199,10 @@
     },
     peafowl: {
       faces: 1, width: 759, cut: [box(505, 184, 620, 310)], toes: 30, roosts: true,
+      // The Indian peacock's colours, tail to head: [place across the drawing, colour].
+      colours: [[0, '#8a7a2a'], [90, '#4f8a3c'], [300, '#2f7d4a'], [430, '#5c8a3a'], [500, '#a98d5f'], [575, '#8c7350'], [610, '#1f5fb0'], [759, '#1a3f9c']],
+      shins: '#6d6154',
+      eyes: [[48, 28], [40, 62], [86, 42], [82, 72], [124, 52], [138, 78], [170, 62], [192, 88], [222, 70], [252, 93], [282, 72], [304, 98], [340, 76], [362, 104], [396, 86], [420, 112]],
       poses: { rest: [-38], up: [-58], feed: [4] },
       habits: [[['up', 5]], [['feed', 5]], [['feed', 4], ['up', 4]]],
       legs: [[556, 172, 60, 72, 20, 9, -1, 0], [564, 172, 60, 72, 20, 9, -1, 0.5]],
@@ -291,6 +295,9 @@
     return [-reach * Math.cos(Math.PI * t), -lift * Math.sin(Math.PI * t)];
   };
 
+  // Rings of the eyes on a peacock's train: bronze, turquoise, deep blue.
+  const RINGS = [['#c08a34', 13], ['#35b0a8', 8.5], ['#1d2a78', 4.5]];
+
   // A trunk has no bones, so it bends all along its length.
   const drawTrunk = ({ at, length, root, tip }, bends) => {
     const PARTS = 18;
@@ -320,6 +327,7 @@
     ctx.save();
     ctx.globalAlpha = 1;
     ctx.fillStyle = ctx.strokeStyle = animal.coat;
+    if (move.shins) ctx.fillStyle = ctx.strokeStyle = night ? animal.coat : move.shins;
     ctx.lineJoin = 'round';
     if (roost) {
       // Asleep on a branch, with the train hanging down behind.
@@ -369,9 +377,26 @@
     }
 
     ctx.translate(0, bob);
+    if (move.colours && !night) { // moonlight is too dim to show colour
+      ctx.fillStyle = ctx.createLinearGradient(0, 0, width, 0);
+      for (const [place, colour] of move.colours) ctx.fillStyle.addColorStop(place / width, colour);
+    }
     ctx.save();
     for (const hole of move.holes) ctx.clip(hole, 'evenodd');
     ctx.fill(shape);
+    if (move.eyes) {
+      ctx.clip(shape);
+      ctx.globalAlpha = night ? 0.3 : 1;
+      for (const [colour, radius] of RINGS) {
+        ctx.fillStyle = colour;
+        ctx.beginPath();
+        for (const [x, y] of move.eyes) {
+          ctx.moveTo(x + radius * 1.25, y);
+          ctx.ellipse(x, y, radius * 1.25, radius, 0, 0, TAU);
+        }
+        ctx.fill();
+      }
+    }
     ctx.restore();
     for (const part of move.turning) {
       // The neck nods a little with each step. The tail flicks now and then.
@@ -379,10 +404,10 @@
       const flick = Math.sin(time * 2.4) * 15 * Math.max(0, Math.sin(time * 0.31 + animal.home));
       const degrees = part === move.neck ? animal.bends[0] + nod : flick;
       ctx.save();
-      ctx.translate(...part.at);
       ctx.beginPath(); // a round joint, so no gap opens
-      ctx.arc(0, 0, part.round, 0, TAU);
+      ctx.arc(...part.at, part.round, 0, TAU);
       ctx.fill();
+      ctx.translate(...part.at);
       ctx.rotate((degrees * faces * Math.PI) / 180);
       ctx.translate(-part.at[0], -part.at[1]);
       ctx.clip(part.clip);

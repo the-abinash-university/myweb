@@ -43,7 +43,7 @@ Copy `sanskrit/_template.md` and fill it in: the verse, how to read it, its mean
 
 ### The six seasons
 
-The rule for the landscape is *satya*, truth: show only what really happens in that season. Light mode is day, with the sun. Dark mode is night, with the moon and stars. At night the elephants still walk, the geese, cranes and blackbuck rest, and the peafowl sleeps in the tree.
+The rule for the landscape is *satya*, truth: show only what really happens in that season. Light mode is day, with the sun. Dark mode is night, with the moon and stars. At night the elephants stay awake, the geese, cranes and blackbuck rest, and the peacock sleeps in the tree. Animals are mostly still: small, slow movements only. Only the blackbuck walk, and nothing turns around. Each animal has its real colour, darker by moonlight.
 
 The site changes with the season: its colours, the landscape on the home page, and the plant beside the text. Visitors can choose another season under the landscape, and their choice lasts until they close the tab.
 
@@ -51,8 +51,9 @@ The site changes with the season: its colours, the landscape on the home page, a
 | --- | --- |
 | The words, the true note under the landscape, or the credit for a plant | `seasons` in `home.md` |
 | The weather: wind, rain, what grows, how low the wires hang | the `SEASONS` table at the top of `public/wind.js` |
-| Which animals appear, and where they roam | `animals` in `src/components/Seasons.astro`; the drawings are in `src/assets/animals/` |
-| How the animals walk, feed and sleep | the `MOVES` table in `public/wind.js` |
+| Which animals appear, and where they stand | `animals` in `src/components/Seasons.astro`; the drawings are in `src/assets/animals/` |
+| How the animals feed, look up and walk, and the peacock's colours | the `MOVES` table in `public/wind.js` |
+| The colours of the other animals, by day and by night | `data-animal` in `src/styles/global.css` |
 | The colours | the "six seasons" block in `src/styles/global.css` |
 | A plant | replace its file in `src/assets/seasons/`. Use a drawing on a transparent background: only its shape is used, and the season supplies the colour. |
 

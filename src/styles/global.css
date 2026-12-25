@@ -243,9 +243,9 @@ a:hover { text-decoration-thickness: 2px; }
 }
 :is(.scene, .horizon) .tower { fill: color-mix(in oklab, var(--green) 80%, var(--ink)); }
 /* Each animal in its own colour: by day, and by moonlight. */
-.scene [data-animal^='blackbuck'] { fill: light-dark(#4b3323, #5e4a3c); }
-.scene [data-animal^='elephant'] { fill: light-dark(#5f5953, #57555a); }
-.scene [data-animal^='peafowl'] { fill: light-dark(#1d5a58, #2a5c60); }
+.scene [data-animal^='blackbuck'] { fill: light-dark(#4b3323, #50483f); }
+.scene [data-animal^='elephant'] { fill: light-dark(#5f5953, #56524e); }
+.scene [data-animal^='peafowl'] { fill: light-dark(#1d5a58, #34484b); }
 .scene [data-animal^='goose'] { fill: light-dark(#7d7c77, #77797d); }
 .scene [data-animal^='crane'] { fill: light-dark(#66707a, #66707b); }
 :is(.scene, .horizon) .distant { opacity: 0.6; }
