@@ -26,14 +26,14 @@ const { Content } = await render(home);
   />
   <Seasons seasons={seasons.list} />
 
-  <hr class="fade-line" />
+  <div class="fade-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></div>
   <section class="intro">
     <h1>{heading}</h1>
     <Content />
   </section>
 
   <Timescales curves />
-  <hr class="fade-line" />
+  <div class="fade-line" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></div>
 
   <div class="plate">
     <figure>
