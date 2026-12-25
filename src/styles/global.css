@@ -168,7 +168,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Home */
 .intro { text-align: center; }
-.intro h1 { margin: 2rem 0 0; font-size: 1.55rem; line-height: 1.5; }
+.intro h1 { margin: 1.75rem 0 0; font-size: 1.55rem; line-height: 1.5; }
 .intro p { margin: 1rem 0 0; }
 
 /* From fast to slow: a wire with a point for each topic */
@@ -197,7 +197,8 @@ a:hover { text-decoration-thickness: 2px; }
 .timescales.curves { width: min(100vw - 2.5rem, 50rem); margin: 8rem 0 0 50%; translate: -50%; }
 .timescales .wave { position: absolute; right: 1.25rem; bottom: calc(100% + 1.1rem); left: 0; margin: 0; }
 .wave.small svg { height: 4.75rem; }
-.bridge { max-width: 30rem; margin: 3.5rem auto 0; color: var(--muted); font-style: italic; text-align: center; text-wrap: balance; }
+/* A hairline that fades at both ends, marking the power part of the home page */
+.fade-line { height: 1px; margin: 2.5rem 0 0; border: 0; background: linear-gradient(90deg, transparent, var(--line) 18%, var(--line) 82%, transparent); }
 .timescales [aria-current] { color: inherit; text-decoration: none; }
 .timescales li:has([aria-current])::before { box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--ochre); }
 
@@ -515,6 +516,7 @@ details h3:first-of-type { margin-top: 0.75rem; }
 
 @media (max-width: 40rem) {
   main { padding-top: 1.5rem; }
+  .fade-line { margin-top: 2rem; }
   .timescales { flex-direction: column; margin-top: 2rem; }
   .timescales li { padding: 0 0 1.25rem 1.5rem; border: 0; border-left: 1px solid var(--green); }
   .timescales.curves { width: auto; margin: 2rem 0 0; translate: none; }

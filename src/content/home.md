@@ -1,8 +1,6 @@
 ---
 # The one quiet line under the landscape.
 heading: Power systems engineering.
-# The line between the engineering above it and the verse below it. Delete it to hide it.
-bridge: Lightning is gone in microseconds. A tree takes years. The grid lives with both.
 # Search results and browser tabs show this title, but the page doesn't.
 title: Power systems engineer
 name: Abinash Chaudhary

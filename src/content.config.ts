@@ -74,7 +74,6 @@ export const collections = {
     loader: glob({ base: './src/content', pattern: 'home.md' }),
     schema: z.strictObject({
       heading: z.string(),
-      bridge: z.string().optional(),
       title: z.string(),
       name: z.string(),
       description: z.string(),
