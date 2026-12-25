@@ -1,0 +1,31 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import EntryList from '../../components/EntryList.astro';
+import Timescales from '../../components/Timescales.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { entriesOn, visibleTopics } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await visibleTopics()).map((topic) => ({ params: { id: topic.id }, props: { topic } }));
+}
+
+interface Props {
+  topic: CollectionEntry<'topics'>;
+}
+const { topic } = Astro.props;
+const { title, description, draft } = topic.data;
+const { Content } = await render(topic);
+const entries = await entriesOn(topic.id);
+---
+
+<SiteLayout title={title} description={description}>
+  <h1>{title}{draft && <span class="draft">Draft</span>}</h1>
+  <div class="prose"><Content /></div>
+  {entries.length > 0 && (
+    <section>
+      <h2>Go deeper</h2>
+      <EntryList entries={entries} heading="h3" />
+    </section>
+  )}
+  <Timescales current={topic.id} />
+</SiteLayout>

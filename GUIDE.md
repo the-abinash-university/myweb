@@ -8,10 +8,11 @@ Everything visitors read is in `src/content/`.
 
 | To change | Edit |
 | --- | --- |
-| Home page line, fast-to-slow wire, verse, words for the six seasons, profile links, email | `home.md` |
+| Home page line, verse, words for the six seasons, profile links, email | `home.md` |
 | About page and photo | `about.md` |
 | Books you're reading | `reading.md` |
 | Posts and tutorials | a file in `writing/` |
+| The wire on the home page and its pages | a file in `topics/` |
 | Side projects | a file in `projects/` |
 | Papers and talks | a file in `publications/` |
 | Sanskrit verses | a file in `sanskrit/` |
@@ -34,7 +35,7 @@ Projects and publications work the same way. A section joins the menu when it ha
 
 ### Add a Sanskrit verse
 
-Copy `sanskrit/_template.md` and fill it in: the verse, how to read it, its meaning, and each word. Then write the story and why it touched you. To rename the section, change its `label` in `src/lib/content.ts`.
+Copy `sanskrit/_template.md` and fill it in: the verse, how to read it, its meaning, and each word. A line or two of your own is enough; the verse should do the talking. To rename the section, change its `label` in `src/lib/content.ts`.
 
 - **Check it twice.** Compare the text and meaning with two published sources, and link to both. AI tools make convincing mistakes in Sanskrit.
 - **Write the meaning yourself.** The old texts are free to use, but modern translations, commentaries and recordings often aren't.
@@ -42,11 +43,15 @@ Copy `sanskrit/_template.md` and fill it in: the verse, how to read it, its mean
 
 ### The six seasons
 
+The rule for the landscape is *satya*, truth: show only what really happens in that season. Light mode is day, with the sun. Dark mode is night, with the moon and stars.
+
 The site changes with the season: its colours, the landscape on the home page, and the plant beside the text. Visitors can choose another season under the landscape, and their choice lasts until they close the tab.
 
 | To change | Edit |
 | --- | --- |
-| The words, or the credit for a plant | `seasons` in `home.md` |
+| The words, the true note under the landscape, or the credit for a plant | `seasons` in `home.md` |
+| The weather: wind, rain, what grows, how low the wires hang | the `SEASONS` table at the top of `public/wind.js` |
+| The animals | `animals` in `src/components/Seasons.astro`; the drawings are in `src/assets/animals/` |
 | The colours | the "six seasons" block in `src/styles/global.css` |
 | A plant | replace its file in `src/assets/seasons/`. Use a drawing on a transparent background: only its shape is used, and the season supplies the colour. |
 
@@ -57,6 +62,8 @@ The site changes with the season: its colours, the landscape on the home page, a
 | `title`, `description` | everything | Required. Search results often show both. |
 | `pubDate` | entries | `2026-12-25`. Required for writing. Newest comes first. |
 | `tags` | entries | `[tutorial, protection]` |
+| `topics` | entries | `[grid-planning]`. Lists the entry on that topic's page. Use file names from `topics/`. |
+| `time`, `order` | topics | The word on the wire, and its position |
 | `draft: true` | everything except `home.md` | Hides it from the real site |
 | `publicationUrl` | publications | Link to the paper or event |
 | `verse`, `words` | Sanskrit | The verse is required, the word list is optional |
@@ -88,8 +95,10 @@ Astro runs once, reads your Markdown, and writes plain HTML files into `dist/`. 
 | `src/lib/content.ts` | Loads entries, hides drafts, sorts them. Section names and addresses are here too. |
 | `src/pages/` | Each file becomes an address. `[id].astro` makes one page per entry. |
 | `src/layouts/` | The frame around every page: `<head>`, header, footer |
-| `src/components/` | Reusable pieces, including the pylon in `PowerSystemArt.astro` |
-| `src/components/Seasons.astro` | The landscape at the foot of the home page. It draws SVG lines from numbers, so try changing a few. |
+| `src/components/` | Reusable pieces |
+| `src/lib/tower.ts` | The outline of the tower, your mark |
+| `src/components/Seasons.astro` | The landscape on the home page: everything that stands still |
+| `public/wind.js` | The landscape again: everything the wind moves. It stays still for visitors who ask for less motion. |
 | `src/lib/seasons.ts` | Works out which season it is |
 | `src/styles/global.css` | The whole Kalidas theme |
 | `public/` | Files copied as they are: icons, PDFs, `theme.js`, `_headers`, `_redirects` |
@@ -111,7 +120,7 @@ Do these on a branch (`git switch -c practice`) with `npm run dev` running.
 1. **Content:** change a sentence in `home.md` and watch the page update.
 2. **Checks:** misspell `title` as `titel` in a post, run `npm run build`, and read the error. Then fix it.
 3. **CSS:** in `global.css`, change `--ochre`. The first colour in `light-dark()` is for light mode, the second for dark.
-4. **Components:** in `src/pages/index.astro`, change how many entries the home page shows (look for `slice(0, 3)`, and the `> 3` beside it).
+4. **Components:** in `src/pages/index.astro`, move `<Timescales />` below the verse, look at the result, then move it back.
 5. **Drawing:** in `Seasons.astro`, add another `[x, ground, height]` to `towers` and watch the power line grow.
 6. **Schema:** add an optional `readingTime` field in `content.config.ts`, then display it in `src/pages/[section]/[id].astro`.
 

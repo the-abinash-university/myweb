@@ -1,120 +1,147 @@
 ---
-// The six seasons of Kālidāsa's Ṛtusaṃhāra, drawn as one landscape.
-// Text comes from home.md. public/theme.js selects today's season; choosing
-// another one needs no JavaScript (see "Seasons" in global.css).
+// The home page landscape: the tower among hills, through the six seasons of
+// Kālidāsa's Ṛtusaṃhāra. This file draws what stands still (sky, hills, river,
+// towers). public/wind.js draws what the wind moves (tree, grass, wires, rain).
+// Names come from home.md. public/theme.js selects today's season.
+import Blackbuck from '../assets/animals/blackbuck.svg';
+import Crane from '../assets/animals/crane.svg';
+import Elephant from '../assets/animals/elephant.svg';
+import Goose from '../assets/animals/goose.svg';
+import Peafowl from '../assets/animals/peafowl.svg';
 import { seasonOn, type SeasonId } from '../lib/seasons';
+import { tower } from '../lib/tower';
 
 interface Props {
-  seasons: { id: SeasonId; sanskrit: string; name: string; line: string; plant: string }[];
-  source: string;
+  seasons: { id: SeasonId; sanskrit: string; name: string; note?: string }[];
 }
-const { seasons, source } = Astro.props;
+const { seasons } = Astro.props;
 const today = seasonOn(new Date());
 
-// Repeatable "random" numbers, so every build draws the same picture.
-const scatter = (count: number, seed: number) =>
-  Array.from({ length: count }, (_, i) => {
-    const at = (n: number) => Math.abs(Math.sin((i + 1) * n + seed) * 43758.5453) % 1;
-    return [at(12.9898), at(78.233), at(37.719)] as const;
-  });
+const [W, H] = [864, 470]; // wind.js uses the same canvas
 const r = (n: number) => Math.round(n * 10) / 10;
 
-// Transmission line: [x, ground, height], receding into the hills.
-const towers = [[70, 214, 104], [262, 200, 72], [404, 190, 50], [508, 183, 35], [586, 178, 24]] as const;
-const tower = ([x, y, h]: readonly [number, number, number]) => {
-  const w = h * 0.15, top = y - h;
-  const arm = (k: number, s: number) => `M${r(x - h * s)} ${r(top + h * k)}H${r(x + h * s)}`;
-  return `M${r(x - w)} ${y}L${x} ${r(top)}L${r(x + w)} ${y}M${r(x - w * 0.8)} ${r(y - h * 0.2)}L${r(x + w * 0.55)} ${r(y - h * 0.45)}M${r(x + w * 0.8)} ${r(y - h * 0.2)}L${r(x - w * 0.55)} ${r(y - h * 0.45)}${arm(0.16, 0.2)}${arm(0.34, 0.25)}`;
+// A ridge from overlapping waves. "sharp" makes peaks instead of rounded hills.
+const ridge = (base: number, height: number, seed: number, sharp = false) => {
+  let d = `M0 ${H}`;
+  for (let x = 0; x <= W; x += 8) {
+    const wave = (length: number, n: number) => {
+      const s = Math.sin(x / length + seed * n);
+      return sharp ? 1 - Math.abs(s) : (s + 1) / 2;
+    };
+    const y = base - height * (0.6 * wave(120, 1) + 0.27 * wave(47, 2.3) + 0.13 * wave(19, 3.1));
+    d += `L${x} ${r(y)}`;
+  }
+  return `${d}V${H}Z`;
 };
-const wires = towers.slice(1).flatMap((b, i) => {
-  const a = towers[i];
-  return ([[0.16, 0.2], [0.34, 0.25]] as const).flatMap(([k, s]) => [-1, 1].map((side) => {
-    const [x1, y1] = [a[0] + side * a[2] * s, a[1] - a[2] * (1 - k)];
-    const [x2, y2] = [b[0] + side * b[2] * s, b[1] - b[2] * (1 - k)];
-    return `M${r(x1)} ${r(y1)}Q${r((x1 + x2) / 2)} ${r((y1 + y2) / 2 + a[2] * 0.16)} ${r(x2)} ${r(y2)}`;
-  }));
-}).join('');
+// From the far snows to the near field: [outline, strength of colour in %]
+const hills = [
+  [ridge(300, 165, 1.9, true), 15],
+  [ridge(318, 95, 4.4, true), 25],
+  [ridge(338, 62, 0.6), 36],
+  [ridge(364, 42, 2.7), 48],
+] as const;
 
-const rain = scatter(54, 3).map(([a, b, c]) => {
-  const x = 300 + a * 420, y = 88 + b * 100;
-  return `M${r(x)} ${r(y)}l${r(-3 - c * 2)} ${r(10 + c * 7)}`;
-}).join('');
-const plumes = scatter(17, 8).map(([a, b, c], i) => {
-  const x = 610 + i * 11 + a * 6, h = 46 + b * 42, lean = 8 + c * 12;
-  const [tx, ty] = [x + lean, 236 - h];
-  const hairs = [0, 1, 2, 3, 4].map((n) => `M${r(tx - n * 1.7)} ${r(ty + n * 5)}q5 -5 9 -4M${r(tx - n * 1.7)} ${r(ty + n * 5)}q-1 -6 -6 -7`).join('');
-  return `M${r(x)} 236Q${r(x + 1)} ${r(236 - h * 0.6)} ${r(tx)} ${r(ty)}${hairs}`;
-}).join('');
-const rice = scatter(19, 5).map(([a, b, c], i) => {
-  const x = 575 + i * 11.5 + a * 5, h = 40 + b * 24, d = 14 + c * 9;
-  const grains = [0.25, 0.45, 0.65, 0.85, 1].map((t) => `M${r(x + d * t)} ${r(236 - h + d * t * t * 1.1)}l3 5`).join('');
-  return `M${r(x)} 236L${r(x)} ${r(236 - h)}Q${r(x + d * 0.6)} ${r(230 - h)} ${r(x + d)} ${r(236 - h + d * 1.1)}${grains}M${r(x)} ${r(236 - h * 0.4)}q-7 -9 -11 -9`;
-}).join('');
-const cane = scatter(9, 2).map(([a, b], i) => {
-  const x = 690 + i * 11 + a * 4, h = 58 + b * 34, y = 236 - h;
-  return `M${r(x)} 236V${r(y)}M${r(x)} ${r(y)}q-6 -14 -18 -12M${r(x)} ${r(y)}q5 -16 17 -13M${r(x)} ${r(y)}q-1 -12 3 -20M${r(x - 2)} ${r(y + h * 0.35)}h4M${r(x - 2)} ${r(y + h * 0.65)}h4`;
-}).join('');
-const sprays = [[742, 34], [704, 50], [662, 56], [622, 72], [690, 24], [650, 34]];
-const blossom = sprays.flatMap(([x, y], s) => scatter(11, s * 4 + 1).map(([a, b, c]) =>
-  [r(x - 12 + a * 24), r(y + 4 + b * 30), r(1.2 + c * 1.5)] as const));
-const petals = scatter(9, 21).map(([a, b]) => [r(480 + a * 250), r(120 + b * 90)] as const);
-const stars = scatter(26, 11).map(([a, b, c]) => [r(20 + a * 760), r(10 + b * 62), r(0.6 + c * 0.7)] as const);
-const rays = Array.from({ length: 24 }, (_, i) => {
-  const [c, s] = [Math.cos((i * Math.PI) / 12), Math.sin((i * Math.PI) / 12)], end = i % 2 ? 47 : 54;
-  return `M${r(664 + c * 38)} ${r(62 + s * 38)}L${r(664 + c * end)} ${r(62 + s * end)}`;
-}).join('');
+// The line of towers: [centre, ground, height], receding to the right.
+const towers = [[520, 440, 372], [682, 372, 128], [752, 350, 70], [794, 338, 42]] as const;
+// Where the wires hang on the 550-unit tower: two peaks, then three insulators.
+const hangers = [[187, 2], [370, 2], [148, 171], [277, 171], [406, 171]] as const;
+const hang = ([x, ground, h]: readonly [number, number, number], [px, py]: readonly [number, number]) =>
+  [x + ((px - 277) * h) / 546, ground - h + (py * h) / 546] as const;
+const wires = hangers.flatMap((point) => {
+  const ends = towers.map((t) => hang(t, point));
+  // The nearest span leaves the picture on the left, towards the viewer.
+  const near = [-60, ends[0][1] - 70 + (point[0] - 277) * 0.12] as const;
+  return [near, ...ends].slice(0, -1).map((a, i) => {
+    const b = ends[i];
+    return [a[0], a[1], b[0], b[1], Math.abs(b[0] - a[0]) * 0.11].map(r);
+  });
+});
+
+// The animals of each season, a little larger than life so they can be seen: [drawing, centre, ground, height, facing the other way?].
+// The spring koel and bees, and birds in the air, are in wind.js.
+const animals = {
+  vasanta: [[Blackbuck, 660, 424, 40, false]],
+  grishma: [[Elephant, 646, 434, 66, false], [Elephant, 724, 430, 36, false]],
+  varsha: [[Peafowl, 640, 434, 62, false]],
+  sharad: [[Goose, 366, 444, 42, false], [Goose, 408, 434, 34, true], [Goose, 440, 446, 38, false]],
+  hemanta: [[Blackbuck, 638, 434, 50, false], [Blackbuck, 356, 416, 34, true]],
+  shishira: [[Crane, 646, 436, 50, false], [Crane, 690, 430, 42, true], [Crane, 372, 416, 34, true]],
+} as const;
+
+const stars = Array.from({ length: 46 }, (_, i) => {
+  const at = (n: number) => Math.abs(Math.sin((i + 1) * n + 11) * 43758.5453) % 1;
+  return [r(at(12.9898) * W), r(at(78.233) * 190), r(0.6 + at(37.719) * 0.9)] as const;
+}).filter(([x, y]) => Math.hypot(x - 380, (y - 140) / 1.4) > 66); // none in front of the moon
 ---
 
 <figure class="seasons">
-  <svg viewBox="0 0 800 240" aria-hidden="true">
-    <g class="land">
-      <path class="far" d="M0 150L52 122L88 138L150 92L186 118L214 104L268 140L322 108L372 66L404 92L430 80L486 128L532 100L570 122L624 84L668 118L706 104L752 134L800 112" />
-      <path class="far" d="M150 92l-8 22 12-6 6 14M372 66l-10 26 14-8 8 18M624 84l-8 20 11-6 7 13" />
-      <path d="M0 196C110 168 190 186 300 178S520 160 620 172S740 168 800 158" />
-      <path d="M0 236H800" />
-      <path class="far" d="M330 236C380 218 470 222 452 208S378 200 420 188M400 236C450 222 520 220 494 206S420 198 440 188" />
-      <path d={towers.map(tower).join('')} />
-      <path class="wire" d={wires} />
-    </g>
-    <g class="ritu grishma">
-      <circle cx="664" cy="62" r="30" />
-      <circle cx="664" cy="62" r="23" class="far" />
-      <path d={rays} />
-      <path class="far" d="M560 150q10 -5 20 0t20 0 20 0 20 0M600 162q10 -5 20 0t20 0 20 0 20 0 20 0M680 148q10 -5 20 0t20 0 20 0" />
-    </g>
-    <g class="ritu varsha">
-      <path d="M392 82c-24 0-28-26-6-30 0-22 30-28 42-12 14-22 52-16 54 8 24-4 34 30 10 34zM560 74c-20 0-24-22-5-26 2-20 28-24 39-9 14-18 46-12 47 9 26-6 40 24 14 26z" />
-      <path class="far" d="M404 62q8 -10 20 -4M446 48q12 -8 22 4M572 56q8 -8 17 -3M610 46q10 -7 19 3" />
-      <path d="M520 82l-10 20h11l-9 22" />
-      <path class="rain" d={rain} />
-    </g>
-    <g class="ritu sharad">
-      <circle cx="560" cy="56" r="27" />
-      <path class="far" d="M548 46q8 -5 13 1M566 64q6 5 11 -1M552 66q3 4 7 3" />
-      <path d={plumes} />
-      <path d="M372 228q14 7 28 0q-3 -11 -14 -17q-11 6 -14 17M386 211q-7 9 0 20q7 -11 0 -20M372 228q-9 -4 -10 -11q8 0 13 4M400 228q9 -4 10 -11q-8 0 -13 4" />
-    </g>
-    <g class="ritu hemanta">
-      <path d="M514 84a26 26 0 0 1 52 0" />
-      <path class="far" d="M440 94h190M470 104h210M420 114h120M566 114h150M40 134h130M210 146h170" />
-      <path d={rice} />
-    </g>
-    <g class="ritu shishira">
-      {stars.map(([x, y, s]) => <circle class="dot" cx={x} cy={y} r={s} />)}
-      <path d="M600 30a20 20 0 1 0 16 33a16 16 0 1 1 -16 -33z" />
-      <path d={cane} />
-      <path d="M592 236l3 -26M602 236l-1 -26M580 196q10 -12 24 -6q10 4 18 14q-14 8 -28 6q-12 -2 -14 -14M582 197q-10 -8 -4 -20q6 -12 -2 -19q-5 -3 -8 2l-13 5 13 -1" />
-      <path class="far" d="M468 62q7 -7 13 0q6 -7 13 0M496 78q6 -6 11 0q5 -6 11 0M442 80q5 -5 10 0q5 -5 10 0" />
-    </g>
-    <g class="ritu vasanta">
-      <path d="M800 14C760 26 740 24 706 38S650 48 612 66M742 27q-20 -12 -50 -8M706 38q-24 -10 -54 -8" />
-      <path d="M770 23q-4 22 -22 34q-2 -20 22 -34M728 30q6 22 -4 40q-14 -16 4 -40M676 46q-2 20 -18 30q-4 -18 18 -30M640 54q-16 12 -36 8q12 -16 36 -8M700 20q-18 -10 -34 -2q14 10 34 2" />
-      {blossom.map(([x, y, s]) => <circle class="dot" cx={x} cy={y} r={s} />)}
-      {petals.map(([x, y]) => <path d={`M${x} ${y}q4 -4 7 0q-4 3 -7 0`} />)}
-      <path class="far" d="M560 88q-20 14 -44 6t-50 8" stroke-dasharray="2 5" />
-      <path d="M462 102q4 -4 8 0q-4 4 -8 0M465 100q-2 -6 2 -7q3 3 0 7M514 93q4 -4 8 0q-4 4 -8 0M517 91q-2 -6 2 -7q3 3 0 7" />
-    </g>
-  </svg>
+  <div class="scene">
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        {hills.map(([, depth], i) => (
+          <linearGradient id={`hill-${i}`} class="hill" style={`--depth: ${depth}%`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" /><stop offset="0.75" />
+          </linearGradient>
+        ))}
+        <path id="tower" d={tower} />
+      </defs>
+
+      {/* In dark mode the sun becomes the moon, and the stars come out. */}
+      <g class="stars">{stars.map(([cx, cy, size]) => <circle cx={cx} cy={cy} r={size} />)}</g>
+      <g class="ritu vasanta">
+        <circle class="glow" cx="372" cy="122" r="58" /><circle class="disc" cx="372" cy="122" r="26" />
+      </g>
+      <g class="ritu grishma">
+        <circle class="glow" cx="372" cy="118" r="128" /><circle class="glow" cx="372" cy="118" r="92" />
+        <circle class="disc" cx="372" cy="118" r="54" />
+      </g>
+      <g class="ritu varsha">
+        <path class="cloud pale" d="M-20 0H884V62Q850 96 800 78Q760 112 700 86Q650 118 590 88Q540 120 478 90Q420 122 360 92Q300 126 240 92Q180 116 130 84Q70 108 -20 70Z" />
+        <path class="cloud" d="M-20 0H884V30Q840 62 780 44Q730 74 660 48Q600 80 520 50Q450 82 380 50Q310 78 240 48Q160 74 100 42Q40 62 -20 34Z" />
+      </g>
+      <g class="ritu sharad">
+        <circle class="glow" cx="372" cy="112" r="86" /><circle class="glow" cx="372" cy="112" r="62" />
+        <circle class="disc" cx="372" cy="112" r="42" />
+      </g>
+      <g class="ritu hemanta">
+        <circle class="glow" cx="386" cy="186" r="104" /><circle class="glow" cx="386" cy="186" r="74" />
+        <circle class="disc" cx="386" cy="186" r="44" />
+      </g>
+      <g class="ritu shishira">
+        <circle class="glow day" cx="386" cy="150" r="66" /><circle class="disc day" cx="386" cy="150" r="32" />
+        <path class="moon" transform="rotate(-35 394 106)" d="M384 74a36 36 0 1 0 22 62a30 30 0 1 1 -22 -62z" />
+      </g>
+
+      {hills.map(([d], i) => <path d={d} fill={`url(#hill-${i})`} />)}
+      <path class="water" d="M402 352C452 358 470 364 420 374S300 388 350 402S470 424 330 470H520C560 430 470 408 420 398S420 384 462 374S480 356 402 352Z" />
+
+      <g class="wires">
+        {wires.map(([x1, y1, x2, y2, sag]) => (
+          <path
+            data-wire={[x1, y1, x2, y2, sag].join(' ')}
+            d={`M${x1} ${y1}Q${r((x1 + x2) / 2)} ${r((y1 + y2) / 2 + sag)} ${x2} ${y2}`}
+          />
+        ))}
+      </g>
+      {towers.map(([x, ground, h], i) => (
+        <use
+          href="#tower"
+          class:list={['tower', i > 0 && 'distant']}
+          transform={`translate(${r(x - (277 * h) / 546)} ${ground - h}) scale(${(h / 546).toFixed(4)})`}
+        />
+      ))}
+      {Object.entries(animals).map(([season, group]) => (
+        <g class:list={['ritu', 'animals', season]}>
+          {group.map(([Animal, x, ground, height, turned]) => (
+            <g transform={`translate(${x} ${ground - height})${turned ? ' scale(-1 1)' : ''}`}>
+              <Animal x={-height * 1.5} y="0" width={height * 3} height={height} />
+            </g>
+          ))}
+        </g>
+      ))}
+    </svg>
+    <canvas aria-hidden="true"></canvas>
+  </div>
 
   <fieldset>
     <legend class="visually-hidden">Choose a season</legend>
@@ -127,8 +154,8 @@ const rays = Array.from({ length: 24 }, (_, i) => {
     ))}
   </fieldset>
   <figcaption>
-    {seasons.map(({ id, name, line }) => <p class:list={['ritu', id]}><b>{name}.</b> {line}</p>)}
-    <cite>{source}</cite>
-    {seasons.map(({ id, plant }) => <small class:list={['ritu', id]}>{plant}</small>)}
+    {seasons.map(({ id, note }) => note && <p class:list={['ritu', id]}>{note}</p>)}
   </figcaption>
+  <button class="wind-toggle" type="button" hidden>Still the wind</button>
 </figure>
+<script is:inline src="/wind.js" defer></script>

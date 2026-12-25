@@ -31,8 +31,8 @@ export const sections = {
     path: '/sanskrit/',
     itemPath: '/sanskrit/',
     description:
-      'Sanskrit literature for beginners, one verse at a time: the original, how to read it, word-by-word meaning, and the story behind it.',
-    lede: "I don't know Sanskrit. I'm discovering its literature one verse at a time, and you're welcome to come along.",
+      'A small, selected collection of Sanskrit verses for beginners, with the original, how to read it, and the meaning of each word.',
+    lede: "A small, selected collection. I'm still learning.",
   },
 } as const;
 
@@ -49,6 +49,21 @@ export async function entriesIn(section: Section): Promise<CollectionEntry<Secti
       (b.data.pubDate?.valueOf() ?? 0) - (a.data.pubDate?.valueOf() ?? 0) ||
       a.data.title.localeCompare(b.data.title),
   );
+}
+
+export async function visibleTopics() {
+  const topics = await getCollection('topics', visible);
+  return topics.sort((a, b) => a.data.order - b.data.order);
+}
+
+export async function entriesOn(topic: string) {
+  const known = (await getCollection('topics')).map(({ id }) => id);
+  const entries = (await Promise.all(sectionNames.map(entriesIn))).flat();
+  for (const { id, data } of entries) {
+    const unknown = data.topics.find((name) => !known.includes(name));
+    if (unknown) throw new Error(`${id}.md: no topic "${unknown}". Use one of: ${known.join(', ')}.`);
+  }
+  return entries.filter(({ data }) => data.topics.includes(topic));
 }
 
 export const visiblePages = () => getCollection('pages', visible);

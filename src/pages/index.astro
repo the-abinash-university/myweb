@@ -1,19 +1,15 @@
 ---
 import { render } from 'astro:content';
-import EntryList from '../components/EntryList.astro';
 import JsonLd from '../components/JsonLd.astro';
-import PowerSystemArt from '../components/PowerSystemArt.astro';
 import Seasons from '../components/Seasons.astro';
+import Timescales from '../components/Timescales.astro';
 import Verse from '../components/Verse.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { entriesIn, getHome, sectionNames, sections } from '../lib/content';
+import { getHome } from '../lib/content';
 
 const home = await getHome();
-const { heading, title, name, description, links, timescales, verse, seasons, knowsAbout } = home.data;
+const { heading, title, name, description, links, verse, seasons, knowsAbout } = home.data;
 const { Content } = await render(home);
-const lists = await Promise.all(
-  sectionNames.map(async (section) => ({ ...sections[section], entries: await entriesIn(section) })),
-);
 ---
 
 <SiteLayout description={description}>
@@ -28,27 +24,28 @@ const lists = await Promise.all(
       knowsAbout,
     }}
   />
+  <Seasons seasons={seasons.list} />
+
   <section class="intro">
-    <div class="pylon"><PowerSystemArt variant="transmission" /></div>
     <h1>{heading}</h1>
     <Content />
   </section>
 
-  {timescales.length > 0 && (
-    <ol class="timescales">
-      {timescales.map(({ time, work }) => <li><strong>{time}</strong> {work}</li>)}
-    </ol>
-  )}
+  <Timescales />
 
-  {verse && <Verse {...verse} />}
-
-  {lists.filter(({ entries }) => entries.length > 0).map(({ label, path, entries }) => (
-    <section class="home-section">
-      <h2>{label}</h2>
-      <EntryList entries={entries.slice(0, 3)} heading="h3" />
-      {entries.length > 3 && <p><a href={path}>All {label.toLowerCase()}</a></p>}
-    </section>
-  ))}
-
-  {seasons && <Seasons seasons={seasons.list} source={seasons.source} />}
+  <div class="plate">
+    <figure>
+      <div class="plant" aria-hidden="true"></div>
+      <figcaption>
+        {seasons.list.map(({ id, name, line, plant }) => (
+          <div class:list={['ritu', id]}>
+            <p><b>{name}.</b> {line}</p>
+            <small>{plant}</small>
+          </div>
+        ))}
+        <small>{seasons.source}</small>
+      </figcaption>
+    </figure>
+    {verse && <Verse {...verse} />}
+  </div>
 </SiteLayout>

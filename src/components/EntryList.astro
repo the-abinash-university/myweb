@@ -17,6 +17,7 @@ const { entries, heading: Heading = 'h2' } = Astro.props;
         <a href={urlOf(entry)}>{entry.data.title}</a>
         {entry.data.draft && <span class="draft">Draft</span>}
       </Heading>
+      {'verse' in entry.data && <p class="line" lang="sa">{entry.data.verse.lines[0]}</p>}
       <p>{entry.data.description}</p>
       {(entry.data.pubDate || entry.data.tags.length > 0) && (
         <p class="meta">

@@ -14,9 +14,9 @@ for (const section of sectionNames) {
   }
 }
 const links = [
-  ...pageLinks.filter(isAbout),
   ...sectionLinks,
   ...pageLinks.filter((link) => !isAbout(link)),
+  ...pageLinks.filter(isAbout),
 ];
 const path = Astro.url.pathname;
 ---

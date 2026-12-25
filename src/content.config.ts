@@ -14,6 +14,8 @@ const entry = z.strictObject({
   description: z.string().min(1),
   pubDate: z.coerce.date().optional(),
   tags: z.array(z.string()).default([]),
+  // File names from src/content/topics/, such as grid-planning.
+  topics: z.array(z.string()).default([]),
   draft: z.boolean().default(false),
 });
 
@@ -42,6 +44,16 @@ export const collections = {
         .default([]),
     }),
   }),
+  topics: defineCollection({
+    loader: markdownIn('topics'),
+    schema: z.strictObject({
+      title: z.string(),
+      time: z.string(),
+      order: z.number(),
+      description: z.string(),
+      draft: z.boolean().default(false),
+    }),
+  }),
   home: defineCollection({
     loader: glob({ base: './src/content', pattern: 'home.md' }),
     schema: z.strictObject({
@@ -51,7 +63,6 @@ export const collections = {
       description: z.string(),
       email: z.union([z.email(), z.literal('')]).default(''),
       links: z.array(z.strictObject({ label: z.string(), url: z.url() })),
-      timescales: z.array(z.strictObject({ time: z.string(), work: z.string() })).default([]),
       verse: verse.optional(),
       seasons: z
         .strictObject({
@@ -62,11 +73,11 @@ export const collections = {
               sanskrit: z.string(),
               name: z.string(),
               line: z.string(),
+              note: z.string().optional(),
               plant: z.string(),
             }),
           ),
-        })
-        .optional(),
+        }),
       knowsAbout: z.array(z.string()).default([]),
     }),
   }),

@@ -3,6 +3,7 @@ title: A specific title people would search for
 pubDate: 2026-12-25
 description: One or two sentences on what the reader will learn.
 tags: [tutorial, protection]
+topics: [protection-and-control]
 draft: true
 ---
 
