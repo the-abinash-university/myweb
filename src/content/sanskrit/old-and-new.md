@@ -31,7 +31,7 @@ words:
   - { word: भजन्ते, roman: bhajante, meaning: "they choose, they favour" }
   - { word: मूढः, roman: mūḍhaḥ, meaning: a fool }
   - { word: पर-प्रत्यय-नेय-बुद्धिः, roman: para-pratyaya-neya-buddhiḥ, meaning: "one whose mind (buddhi) is led (neya) by the belief (pratyaya) of others (para)" }
-draft: true
+draft: false
 ---
 
 ## The story
@@ -41,10 +41,6 @@ The play hasn't started yet. It is the spring festival, and the director tells h
 The assistant is puzzled. There are famous names to choose from, such as Bhāsa and Saumilla. Why pass them over for a poet who is still alive?
 
 This verse is the director's answer. Kālidāsa, now one of the most celebrated of all Sanskrit poets, was once the new writer who had to ask for a fair hearing.
-
-## Why it touched me
-
-*Write this part yourself: when did you first read the verse, and what did it make you think of?*
 
 ## Checked against
 

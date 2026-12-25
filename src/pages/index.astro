@@ -3,12 +3,11 @@ import { render } from 'astro:content';
 import JsonLd from '../components/JsonLd.astro';
 import Seasons from '../components/Seasons.astro';
 import Timescales from '../components/Timescales.astro';
-import Verse from '../components/Verse.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getHome } from '../lib/content';
 
 const home = await getHome();
-const { heading, title, name, description, links, verse, seasons, knowsAbout } = home.data;
+const { heading, title, name, description, links, seasons, knowsAbout } = home.data;
 const { Content } = await render(home);
 ---
 
@@ -48,6 +47,7 @@ const { Content } = await render(home);
         <small>{seasons.source}</small>
       </figcaption>
     </figure>
-    {verse && <Verse {...verse} />}
   </div>
+
+  <p class="sanskrit-ref">More verses, and the temples, are on the <a href="/sanskrit/">Sanskrit page</a>.</p>
 </SiteLayout>

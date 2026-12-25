@@ -8,7 +8,7 @@ Everything visitors read is in `src/content/`.
 
 | To change | Edit |
 | --- | --- |
-| Home page line (`heading`), verse, words for the six seasons, profile links, email | `home.md` |
+| Home page line (`heading`), words for the six seasons, profile links, email | `home.md` |
 | About page and photo | `about.md` |
 | Books you're reading | `reading.md` |
 | Posts and tutorials | a file in `writing/` |

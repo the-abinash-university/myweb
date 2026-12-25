@@ -12,15 +12,6 @@ links:
   - { label: GitHub, url: "https://github.com/the-abinash-university" }
   - { label: Codeberg, url: "https://codeberg.org/the-abinash-university" }
   - { label: Substack, url: "https://substack.com/@theabinashuniversity" }
-# Shown under the introduction. Delete the whole block to hide it.
-verse:
-  lines:
-    - पुराणमित्येव न साधु सर्वं
-    - न चापि काव्यं नवमित्यवद्यम् ।
-    - सन्तः परीक्ष्यान्यतरद्भजन्ते
-    - मूढः परप्रत्ययनेयबुद्धिः ॥
-  meaning: Not everything is good because it is old, nor is a poem poor because it is new. The wise examine, then choose; the fool is led by what others believe.
-  source: Kālidāsa, Mālavikāgnimitram
 # The landscape at the top of the page. It follows today's date.
 # line: after the poem, shown with the plant. note: something true, shown under the landscape.
 # The season also colours the whole site and chooses the plant.
