@@ -10,8 +10,6 @@ verse:
     - Second line
   meaning: The meaning, in your own words. Don't copy a published translation.
   source: Poet, Title of the work, verse number
-words:
-  - { word: शब्दः, roman: śabdaḥ, meaning: "word, sound" }
 draft: true
 ---
 

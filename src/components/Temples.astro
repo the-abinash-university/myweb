@@ -1,0 +1,27 @@
+---
+// The temples from src/content/temples, with freely licensed photographs.
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+
+const temples = (await getCollection('temples')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="temples" aria-labelledby="temples-heading">
+  <h2 id="temples-heading">Temples</h2>
+  <p class="temples-lede">Temples of stone, brick and wood, from India, Nepal, Cambodia, Indonesia, Trinidad and the United States. Every photograph is freely licensed, and its credit sits beneath it.</p>
+  <ul class="temple-cards">
+    {temples.map(({ data }) => (
+      <li>
+        <figure>
+          <Image src={data.image} alt={data.imageAlt} widths={[480, 960]} sizes="(max-width: 40rem) 92vw, 21rem" format="webp" quality={72} loading="lazy" />
+          <figcaption>
+            <h3>{data.name}</h3>
+            <p class="place">{data.place}</p>
+            <p>{data.note}</p>
+            <small>Photo: {data.credit} · <a href={data.licenseUrl} rel="license noopener">{data.license}</a> · <a href={data.photoSource} rel="noopener">Wikimedia Commons</a></small>
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>

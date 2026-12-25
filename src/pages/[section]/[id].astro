@@ -61,19 +61,6 @@ const schemaType = {
     )}
     {publicationUrl && <p>Published at <a href={publicationUrl}>{new URL(publicationUrl).hostname.replace('www.', '')}</a></p>}
     {sanskrit && <div class="leaf"><Verse {...sanskrit.verse} /></div>}
-    {sanskrit && sanskrit.words.length > 0 && (
-      <section>
-        <h2>Word by word</h2>
-        <dl class="words">
-          {sanskrit.words.map(({ word, roman, meaning }) => (
-            <div>
-              <dt><span lang="sa">{word}</span> <i lang="sa-Latn">{roman}</i></dt>
-              <dd>{meaning}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-    )}
     <div class:list={['prose', entry.collection === 'writing' && 'story']}><Content /></div>
     {'aiNote' in section && <p class="aside">{section.aiNote}</p>}
   </article>

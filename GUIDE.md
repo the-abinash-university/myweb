@@ -35,7 +35,7 @@ Projects and publications work the same way. A section joins the menu when it ha
 
 ### Temples behind the pages
 
-Each part of the site has a feat of Hindu temple engineering behind it, drawn in faint lines, with a caption at the foot of the page. The drawings and captions are in `src/lib/temples.ts`. They are geometry, not photographs, so nobody else owns them. They are simplified and not to scale.
+Each part of the site has a feat of Hindu temple engineering behind it, drawn in faint lines. A soft wash of paper sits over the drawing where the words are, so it never fights the text. The drawings are in `src/lib/temples.ts`; the lines are named after the temples (Kailasa, Angkor Wat, Kashi Vishwanath and others). They are geometry, not photographs, so nobody else owns them. They are simplified and not to scale. The descriptions of these temples live in the Temples section under Sanskrit, not on every page.
 
 | Page | Drawing | Name in the code |
 | --- | --- | --- |
@@ -49,20 +49,21 @@ Each part of the site has a feat of Hindu temple engineering behind it, drawn in
 
 To give a section another drawing, change its `temple` in `src/lib/content.ts`. To make them all fainter or stronger, change `opacity` under `.backdrop` in `global.css`. Check any date or number in two sources before you write it.
 
-### Temples on the horizon
+### Temples on the horizon, and the Temples section
 
-At the foot of every page but home, the sun or moon comes up behind a great temple, with a short caption. Each temple is one file in `src/content/temples/`: its name, place, caption, drawing and sources.
+At the foot of every page but home, the sun or moon comes up behind a great temple. The same temples appear in the Temples section under Sanskrit (`src/components/Temples.astro`), each with a freely licensed photograph, a brief description and a credit. Each temple is one file in `src/content/temples/`: its name, place, description, photograph, credit, drawing and sources.
 
 - **Who goes where.** The site deals the temples out like a shuffled deck, and shuffles again each day you publish. Every tab and topic gets a temple of its own, and a page inside a tab never shows the same one as the tab. With more pages than temples, some do come round again deeper in the site.
 - **Keep one in place.** Add `page: /about/` to a temple's file. It then shows there and nowhere else. Two are fixed now: Pashupatinath on About, and Bijli Mahadev, the temple of lightning, on Electromagnetic transients. Delete the line to let it wander.
-- **Add a temple.** Copy `temples/_template.md`. Its `drawing` is one of the names in `src/lib/skylines.ts`. A temple with a shape of its own needs a new drawing there.
+- **Add a temple.** Copy `temples/_template.md`. Its `drawing` is one of the names in `src/lib/skylines.ts` (for the horizon), and `order` sets its place in the Temples gallery. A temple with a shape of its own needs a new drawing there.
+- **Photographs.** Use only freely licensed pictures, such as those on Wikimedia Commons, and put the file in `src/assets/temples/`. Fill in `credit`, `license`, `licenseUrl` and `photoSource` (the picture's own Commons page). The credit is shown under the photo, which the license requires. Astro shrinks the image to web size by itself.
 - **Keep it true.** Say only what two good sources agree on, list them under `sources`, and leave out disputed numbers. For temples that were attacked, say what happened, when, and who rebuilt. Then nobody can argue with the page.
 
 The Himalaya stands behind the temples that belong to it, and Machapuchare behind the home page landscape. In the rainy season the clouds hide the snows, as they do in life.
 
 ### Add a Sanskrit verse
 
-Copy `sanskrit/_template.md` and fill it in: the verse, how to read it, its meaning, and each word. A line or two of your own is enough; the verse should do the talking. To rename the section, change its `label` in `src/lib/content.ts`.
+Copy `sanskrit/_template.md` and fill it in: the verse, how to read it, and its meaning. A line or two of your own is enough; the verse should do the talking. Word lists from earlier verses are kept in their files but are no longer shown; readers can follow the source links to learn more. To rename the section, change its `label` in `src/lib/content.ts`.
 
 - **Check it twice.** Compare the text and meaning with two published sources, and link to both. AI tools make convincing mistakes in Sanskrit.
 - **Say where help came from.** The line about AI on every Sanskrit page is `aiNote` in `src/lib/content.ts`. Change it if the way you work changes.
@@ -97,7 +98,7 @@ The site changes with the season: its colours, the landscape on the home page, a
 | `wave`, `waveCaption` | topics | The curve at the top of the page, and the words under it. Choose `switching`, `fault`, `frequency` or `planning`, or leave both out. |
 | `draft: true` | everything except `home.md` | Hides it from the real site |
 | `publicationUrl` | publications | Link to the paper or event |
-| `verse`, `words` | Sanskrit | The verse is required, the word list is optional |
+| `verse`, `words` | Sanskrit | The verse is required. Older word lists stay in their files but are not shown on the page. |
 | `photo`, `photoAlt` | pages | Path to the image, and a description of it |
 
 Put quotes around a title that contains a colon: `title: "Grounding: a primer"`.
@@ -141,7 +142,8 @@ Astro runs once, reads your Markdown, and writes plain HTML files into `dist/`. 
 | `src/layouts/` | The frame around every page: `<head>`, header, footer |
 | `src/components/` | Reusable pieces |
 | `src/lib/tower.ts` | The outline of the tower, your mark |
-| `src/lib/temples.ts`, `src/components/Backdrop.astro` | The temple drawings behind the pages, and their captions |
+| `src/lib/temples.ts`, `src/components/Backdrop.astro` | The temple drawings behind the pages |
+| `src/components/Temples.astro`, `src/assets/temples/` | The Temples gallery under Sanskrit, and its photographs |
 | `src/components/Seasons.astro` | The landscape on the home page: everything that stands still |
 | `src/lib/skylines.ts` | The drawings of the temples on the horizon |
 | `src/lib/horizons.ts` | Decides which page gets which temple |

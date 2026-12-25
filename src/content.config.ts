@@ -58,17 +58,26 @@ export const collections = {
       draft: z.boolean().default(false),
     }),
   }),
-  // The temples on the horizon. src/lib/horizons.ts deals them out to the pages.
+  // Temples on the horizon (src/lib/horizons.ts) and in the Temples section
+  // under Sanskrit (src/components/Temples.astro).
   temples: defineCollection({
     loader: markdownIn('temples'),
-    schema: z.strictObject({
-      name: z.string(),
-      place: z.string(),
-      drawing: z.enum(skylineIds),
-      page: z.string().regex(/^\/.*\/$/, 'Write it like /about/').optional(), // always this page
-      note: z.string(),
-      sources: z.array(z.url()).min(1),
-    }),
+    schema: ({ image }) =>
+      z.strictObject({
+        name: z.string(),
+        place: z.string(),
+        order: z.number().default(99), // position in the Temples section
+        drawing: z.enum(skylineIds),
+        page: z.string().regex(/^\/.*\/$/, 'Write it like /about/').optional(), // always this page
+        image: image(),
+        imageAlt: z.string(),
+        credit: z.string(), // photographer
+        license: z.string(),
+        licenseUrl: z.url(),
+        photoSource: z.url(), // the photograph's own page on Wikimedia Commons
+        note: z.string(), // the brief description
+        sources: z.array(z.url()).min(1),
+      }),
   }),
   home: defineCollection({
     loader: glob({ base: './src/content', pattern: 'home.md' }),

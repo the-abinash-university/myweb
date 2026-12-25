@@ -7,7 +7,7 @@ import Horizon from '../components/Horizon.astro';
 import { getHome } from '../lib/content';
 import { templeFor } from '../lib/horizons';
 import { seasonOn } from '../lib/seasons';
-import { temples, type Temple } from '../lib/temples';
+import type { Temple } from '../lib/temples';
 
 interface Props {
   title?: string;
@@ -59,9 +59,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <div class="plant" aria-hidden="true"></div>
-    <p class="temple-note"><small>In the background</small> {temples[temple].note}</p>
-    {!onHorizon && <p class="temple-note"><small>Beyond the hills</small> Machapuchare, the fishtail mountain of Nepal, held to be a home of Shiva. Its summit is left in peace. In the rains, the clouds hide it.</p>}
-    {onHorizon && <p class="temple-note"><small>On the horizon</small> {onHorizon.note}</p>}
     {onHorizon && <Horizon skyline={onHorizon.drawing} />}
     <Footer />
   </body>

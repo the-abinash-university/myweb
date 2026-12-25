@@ -1,5 +1,6 @@
 ---
 import EntryList from '../components/EntryList.astro';
+import Temples from '../components/Temples.astro';
 import { entriesIn, sections, type Section } from '../lib/content';
 import SiteLayout from './SiteLayout.astro';
 
@@ -19,4 +20,5 @@ const entries = await entriesIn(section);
   <p class="lede">{lede}</p>
   {aiNote && <p class="aside">{aiNote}</p>}
   {entries.length > 0 ? <EntryList entries={entries} leaves={section === 'sanskrit'} /> : <p>Nothing published here yet.</p>}
+  {section === 'sanskrit' && <Temples />}
 </SiteLayout>

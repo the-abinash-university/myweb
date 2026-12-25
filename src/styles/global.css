@@ -220,18 +220,16 @@ a:hover { text-decoration-thickness: 2px; }
 
 .native { margin-left: 0.6em; color: var(--ochre); font-size: 0.8em; }
 
-/* Word by word */
-.words { margin: 0 0 1.5rem; }
-.words div {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 1.5rem;
-  padding: 0.45rem 0;
-  border-bottom: 1px solid var(--line);
-}
-.words dt { display: flex; flex-wrap: wrap; align-items: baseline; align-content: start; gap: 0 0.75rem; }
-.words [lang='sa'] { color: var(--ochre); font-size: 1.15em; }
-.words dd { margin: 0; }
+/* Temples under Sanskrit: freely licensed photographs, brief notes and credits */
+.temples { margin-top: 4rem; }
+.temples-lede { color: var(--muted); }
+.temple-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2rem 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.temple-cards figure { margin: 0; }
+.temple-cards img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; background: var(--line); }
+.temple-cards h3 { margin: 0.75rem 0 0; font-size: 1.3rem; color: var(--ink); }
+.temple-cards .place { margin: 0.1rem 0 0.5rem; color: var(--muted); font-size: 0.95rem; font-style: italic; }
+.temple-cards p { line-height: 1.5; }
+.temple-cards small { display: block; margin-top: 0.5rem; color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
 
 /* The living landscape. Seasons.astro draws the land; public/wind.js moves what the wind touches. */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -330,12 +328,12 @@ a:hover { text-decoration-thickness: 2px; }
 .backdrop { position: fixed; z-index: -1; inset: 0 0 auto; height: 100lvh; overflow: hidden; pointer-events: none; }
 .backdrop svg { position: absolute; bottom: 0; left: 50%; width: 100lvh; height: 100lvh; translate: -50%; fill: var(--paper); stroke: var(--green); stroke-width: 1.2px; opacity: 0.18; }
 .backdrop.wide svg { bottom: 50%; width: max(100vw, 100lvh); height: max(100vw, 100lvh); translate: -50% 50%; opacity: 0.13; }
+/* A wash of paper where the words sit, so the drawing never fights the text */
+.backdrop::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 74% 62% at 50% 42%, light-dark(color-mix(in oklab, var(--paper) 91%, transparent), color-mix(in oklab, var(--paper) 60%, transparent)) 0%, transparent 80%); }
 /* On the home page it stands at the foot, clear of the landscape */
 body:has(.scene) { position: relative; }
 body:has(.scene) .backdrop { position: absolute; inset: auto auto 0 50%; width: min(100vw, 53rem); translate: -50%; }
 @media (prefers-contrast: more) { .backdrop { display: none; } }
-.temple-note { max-width: 30rem; margin: 0 auto 1.5rem; color: var(--muted); font-size: 1rem; line-height: 1.45; text-align: center; text-wrap: balance; }
-.temple-note small { display: block; font-size: 0.95rem; font-style: italic; }
 .aside { color: var(--muted); font-size: 1rem; line-height: 1.45; }
 
 /* A plant of the season: in the margin where there is room */
@@ -559,7 +557,7 @@ details h3:first-of-type { margin-top: 0.75rem; }
   :root, :root[data-theme] { color-scheme: light; --paper: white; }
   body { max-width: none; padding: 0; font-size: 10.5pt; }
   main { padding: 0; }
-  .site-header, .site-footer, .plant, .horizon, .backdrop, .temple-note, body::before, body::after { display: none; }
+  .site-header, .site-footer, .plant, .horizon, .backdrop, body::before, body::after { display: none; }
   .neighbours { display: none; }
   details { padding: 0; border: 0; }
   details::details-content { content-visibility: visible; height: auto; }
