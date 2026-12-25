@@ -430,8 +430,7 @@
       if (kind === 'cane' && i % 4) return;
       const { x, y, size } = plant;
       if (kind === 'kasha' && x > 318 && x < 470 && y < 464) return; // a clearing for the geese
-      if ((y > 430 && x > 236 && x < 360) || (y > 404 && x > 246 && x < 342) || (y > 378 && x > 258 && x < 328) || (y > 356 && x > 288 && x < 318)) return; // keep the river clear
-      if ((kind === 'rice' || kind === 'cane') && x > 106 && x < 154 && y > 428) return; // a clearing for the winter fire
+      if ((kind === 'rice' || kind === 'cane') && x > 394 && x < 448 && y > 404) return; // a clearing for the winter fire
       if (kind === 'grass' && season.air === 'rain' && x > 455 && x < 715 && y < 456) return; // and for the peafowl
       const h = TALL[kind] * plant.height * size;
       const stiff = kind === 'cane' ? 0.25 : kind === 'stubble' ? 0.6 : 0.75;

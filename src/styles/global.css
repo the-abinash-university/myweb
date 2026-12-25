@@ -321,7 +321,13 @@ a:hover { text-decoration-thickness: 2px; }
 .far-snow { fill: light-dark(#fdfbf5, #7e8896); }
 .far-shade { fill: light-dark(#8799ad, #28313e); opacity: 0.42; }
 [data-season='varsha'] .horizon .far, :root:has([value='varsha']:checked) .far { display: none; }
-.scene .water { fill: light-dark(color-mix(in oklab, #4f8791 26%, var(--paper)), #17313c); }
+/* The temple pond: earth bank, shaded water, a few ripples */
+.scene .pond-bank { fill: light-dark(color-mix(in oklab, var(--green) 30%, #b79a6d), color-mix(in oklab, var(--green) 16%, #0c1214)); }
+.scene .pond-water { stroke: light-dark(color-mix(in oklab, #3e7078 40%, var(--paper)), #2c5664); stroke-width: 0.8; }
+.scene .pond-light { stop-color: light-dark(#8fb8bb, #2f5c6b); }
+.scene .pond-mid { stop-color: light-dark(#6fa2a8, #1d3f4c); }
+.scene .pond-deep { stop-color: light-dark(#4c858d, #122c37); }
+.scene .ripple { fill: none; stroke: light-dark(color-mix(in oklab, #3e7078 42%, var(--paper)), #4f8391); stroke-width: 0.8; stroke-linecap: round; opacity: 0.7; }
 /* The moon's reflection on the river: only at night */
 .moon-water-glow { fill: light-dark(transparent, #f3ecd9); opacity: 0.16; }
 .moon-water { fill: light-dark(transparent, #f3ecd9); opacity: 0.86; animation: glint 4.5s ease-in-out infinite alternate; }
