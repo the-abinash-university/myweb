@@ -1,11 +1,17 @@
 ---
 interface Props {
-  current: 'verses' | 'temples';
+  current: 'home' | 'verses' | 'temples';
 }
 const { current } = Astro.props;
+const tabs = [
+  { id: 'home', href: '/sanskrit/', label: 'Home' },
+  { id: 'verses', href: '/sanskrit/verses/', label: 'Verses' },
+  { id: 'temples', href: '/sanskrit/temples/', label: 'Temples' },
+] as const;
 ---
 
 <nav class="sanskrit-tabs" aria-label="Sanskrit">
-  <a href="/sanskrit/" aria-current={current === 'verses' ? 'page' : undefined}>Verses</a>
-  <a href="/sanskrit/temples/" aria-current={current === 'temples' ? 'page' : undefined}>Temples</a>
+  {tabs.map(({ id, href, label }) => (
+    <a href={href} aria-current={current === id ? 'page' : undefined}>{label}</a>
+  ))}
 </nav>

@@ -1,5 +1,25 @@
 ---
-import ListLayout from '../../layouts/ListLayout.astro';
+import SanskritTabs from '../../components/SanskritTabs.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { sections } from '../../lib/content';
 ---
 
-<ListLayout section="sanskrit" />
+<SiteLayout title="Sanskrit" description={sections.sanskrit.description} temple="plan">
+  <h1>Sanskrit <span class="native" lang="sa">{sections.sanskrit.nativeLabel}</span></h1>
+  <p class="lede">{sections.sanskrit.lede}</p>
+  <p class="aside">{sections.sanskrit.aiNote}</p>
+  <SanskritTabs current="home" />
+
+  <div class="sanskrit-paths">
+    <a class="sanskrit-card" href="/sanskrit/verses/">
+      <h2>Verses</h2>
+      <p>A small, selected collection. Each verse is given in Sanskrit, with how to read it and what it means.</p>
+      <span>Read the verses</span>
+    </a>
+    <a class="sanskrit-card" href="/sanskrit/temples/">
+      <h2>Temples</h2>
+      <p>Temples of stone, brick and wood, from India, Nepal, Cambodia, Indonesia, Trinidad and the United States, with photographs and brief notes.</p>
+      <span>See the temples</span>
+    </a>
+  </div>
+</SiteLayout>
