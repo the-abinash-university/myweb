@@ -23,10 +23,11 @@ const home = (await getHome()).data;
 const onHorizon = horizon ? (await templeFor(Astro.url.pathname)).data : undefined;
 const pageTitle = title ? `${title} | ${home.name}` : `${home.name} | ${home.title}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const area = Astro.url.pathname.startsWith('/sanskrit') ? 'sanskrit' : undefined;
 ---
 
 <!doctype html>
-<html lang="en" data-season={seasonOn(new Date())}>
+<html lang="en" data-season={seasonOn(new Date())} data-area={area}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

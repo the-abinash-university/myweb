@@ -98,6 +98,17 @@
   --plant: url('../assets/seasons/shishira.webp');
 }
 
+/* The Sanskrit area has its own quiet palette: palm-leaf ivory and mulberry ink */
+:root[data-area='sanskrit'] {
+  --paper: light-dark(#f1e7d2, #0c0a12);
+  --ink: light-dark(#2f2a3a, #ece6dc);
+  --muted: light-dark(#5f586a, #aba4b5);
+  --green: light-dark(#3d5f57, #a9c7b3);
+  --ochre: light-dark(#6d3a72, #e3b8dc);
+  --line: light-dark(#cfc2aa, #2c2838);
+  --code: light-dark(#f8f0e2, #15121c);
+}
+
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
 
@@ -392,6 +403,13 @@ main + .plant { display: none; }
 .plate figure { text-align: center; }
 .plate figure p { margin: 0.75rem 0 0; line-height: 1.4; text-wrap: balance; }
 .plate small { display: block; color: var(--muted); font-size: 0.95rem; }
+/* The Sanskrit home shows the plant and words of today's season */
+:root[data-season='vasanta'] .plate .vasanta,
+:root[data-season='grishma'] .plate .grishma,
+:root[data-season='varsha'] .plate .varsha,
+:root[data-season='sharad'] .plate .sharad,
+:root[data-season='hemanta'] .plate .hemanta,
+:root[data-season='shishira'] .plate .shishira { display: block; animation: arrive 1.2s ease-out; }
 
 /* The horizon at the foot of every page but home. The sun rises as you read. */
 .horizon {

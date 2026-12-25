@@ -1,7 +1,8 @@
 ---
 import SanskritTabs from '../../components/SanskritTabs.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { sections } from '../../lib/content';
+import { getHome, sections } from '../../lib/content';
+const seasons = (await getHome()).data.seasons;
 ---
 
 <SiteLayout title="Sanskrit" description={sections.sanskrit.description} temple="plan">
@@ -21,5 +22,20 @@ import { sections } from '../../lib/content';
       <p>Temples of stone, brick and wood, from India, Nepal, Cambodia, Indonesia, Trinidad and the United States, with photographs and brief notes.</p>
       <span>See the temples</span>
     </a>
+  </div>
+
+  <div class="plate">
+    <figure>
+      <div class="plant" aria-hidden="true"></div>
+      <figcaption>
+        {seasons.list.map(({ id, name, line, plant }) => (
+          <div class:list={['ritu', id]}>
+            <p><b>{name}.</b> {line}</p>
+            <small>{plant}</small>
+          </div>
+        ))}
+        <small>{seasons.source}</small>
+      </figcaption>
+    </figure>
   </div>
 </SiteLayout>
