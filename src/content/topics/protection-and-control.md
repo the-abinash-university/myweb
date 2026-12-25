@@ -2,6 +2,8 @@
 title: Protection and control
 time: Milliseconds
 order: 2
+wave: fault
+waveCaption: A fault. The relay sees it, the breaker opens, and the current ends at a natural zero.
 description: How the grid detects a fault and isolates it within a fraction of a second, and why inverter-based resources change the problem.
 ---
 

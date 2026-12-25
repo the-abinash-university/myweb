@@ -2,6 +2,8 @@
 title: Electromagnetic transients
 time: Microseconds
 order: 1
+wave: switching
+waveCaption: A capacitor bank switches on at the peak of the wave. The voltage falls to zero, overshoots, rings, and grows calm.
 description: What happens on the grid in the first microseconds after lightning, a fault or a switch, and how EMT studies make it visible.
 ---
 

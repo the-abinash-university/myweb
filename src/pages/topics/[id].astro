@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import EntryList from '../../components/EntryList.astro';
 import Timescales from '../../components/Timescales.astro';
+import Wave from '../../components/Wave.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { entriesOn, visibleTopics } from '../../lib/content';
 
@@ -13,13 +14,14 @@ interface Props {
   topic: CollectionEntry<'topics'>;
 }
 const { topic } = Astro.props;
-const { title, description, draft } = topic.data;
+const { title, description, wave, waveCaption, draft } = topic.data;
 const { Content } = await render(topic);
 const entries = await entriesOn(topic.id);
 ---
 
 <SiteLayout title={title} description={description}>
   <h1>{title}{draft && <span class="draft">Draft</span>}</h1>
+  {wave && <Wave id={wave} caption={waveCaption} />}
   <div class="prose"><Content /></div>
   {entries.length > 0 && (
     <section>

@@ -8,6 +8,7 @@ import Crane from '../assets/animals/crane.svg';
 import Elephant from '../assets/animals/elephant.svg';
 import Goose from '../assets/animals/goose.svg';
 import Peafowl from '../assets/animals/peafowl.svg';
+import { placeTower, ridge, starsIn, wirePath, wiresAlong } from '../lib/landscape';
 import { seasonOn, type SeasonId } from '../lib/seasons';
 import { tower } from '../lib/tower';
 
@@ -18,60 +19,34 @@ const { seasons } = Astro.props;
 const today = seasonOn(new Date());
 
 const [W, H] = [864, 470]; // wind.js uses the same canvas
-const r = (n: number) => Math.round(n * 10) / 10;
-
-// A ridge from overlapping waves. "sharp" makes peaks instead of rounded hills.
-const ridge = (base: number, height: number, seed: number, sharp = false) => {
-  let d = `M0 ${H}`;
-  for (let x = 0; x <= W; x += 8) {
-    const wave = (length: number, n: number) => {
-      const s = Math.sin(x / length + seed * n);
-      return sharp ? 1 - Math.abs(s) : (s + 1) / 2;
-    };
-    const y = base - height * (0.6 * wave(120, 1) + 0.27 * wave(47, 2.3) + 0.13 * wave(19, 3.1));
-    d += `L${x} ${r(y)}`;
-  }
-  return `${d}V${H}Z`;
-};
 // From the far snows to the near field: [outline, strength of colour in %]
 const hills = [
-  [ridge(300, 165, 1.9, true), 15],
-  [ridge(318, 95, 4.4, true), 25],
-  [ridge(338, 62, 0.6), 36],
-  [ridge(364, 42, 2.7), 48],
+  [ridge(W, H, 300, 165, 1.9, true), 15],
+  [ridge(W, H, 318, 95, 4.4, true), 25],
+  [ridge(W, H, 338, 62, 0.6), 36],
+  [ridge(W, H, 364, 42, 2.7), 48],
 ] as const;
 
 // The line of towers: [centre, ground, height], receding to the right.
 const towers = [[520, 440, 372], [682, 372, 128], [752, 350, 70], [794, 338, 42]] as const;
-// Where the wires hang on the 550-unit tower: two peaks, then three insulators.
-const hangers = [[187, 2], [370, 2], [148, 171], [277, 171], [406, 171]] as const;
-const hang = ([x, ground, h]: readonly [number, number, number], [px, py]: readonly [number, number]) =>
-  [x + ((px - 277) * h) / 546, ground - h + (py * h) / 546] as const;
-const wires = hangers.flatMap((point) => {
-  const ends = towers.map((t) => hang(t, point));
-  // The nearest span leaves the picture on the left, towards the viewer.
-  const near = [-60, ends[0][1] - 70 + (point[0] - 277) * 0.12] as const;
-  return [near, ...ends].slice(0, -1).map((a, i) => {
-    const b = ends[i];
-    return [a[0], a[1], b[0], b[1], Math.abs(b[0] - a[0]) * 0.11].map(r);
-  });
-});
+const wires = wiresAlong(towers);
 
-// The animals of each season, a little larger than life so they can be seen: [drawing, centre, ground, height, facing the other way?].
-// The spring koel and bees, and birds in the air, are in wind.js.
+// The animals of each season, a little larger than life so they can be seen:
+// [name, centre, ground, height, facing the other way?].
+// Here they stand still; public/wind.js lets them feed, look up and sleep,
+// and the blackbuck walk on.
+// The spring koel and bees, and birds in the air, are only in wind.js.
+const drawings = { blackbuck: Blackbuck, crane: Crane, elephant: Elephant, goose: Goose, peafowl: Peafowl };
 const animals = {
-  vasanta: [[Blackbuck, 660, 424, 40, false]],
-  grishma: [[Elephant, 646, 434, 66, false], [Elephant, 724, 430, 36, false]],
-  varsha: [[Peafowl, 640, 434, 62, false]],
-  sharad: [[Goose, 366, 444, 42, false], [Goose, 408, 434, 34, true], [Goose, 440, 446, 38, false]],
-  hemanta: [[Blackbuck, 638, 434, 50, false], [Blackbuck, 356, 416, 34, true]],
-  shishira: [[Crane, 646, 436, 50, false], [Crane, 690, 430, 42, true], [Crane, 372, 416, 34, true]],
+  vasanta: [['blackbuck', 660, 440, 42, false]],
+  grishma: [['elephant', 640, 442, 70, false], ['elephant', 748, 438, 38, false]],
+  varsha: [['peafowl', 608, 441, 62, false]],
+  sharad: [['goose', 366, 446, 42, false], ['goose', 408, 436, 34, true], ['goose', 436, 448, 38, false]],
+  hemanta: [['blackbuck', 640, 442, 52, false], ['blackbuck', 356, 430, 38, true]],
+  shishira: [['crane', 646, 442, 52, false], ['crane', 690, 436, 44, true], ['crane', 372, 430, 38, true]],
 } as const;
 
-const stars = Array.from({ length: 46 }, (_, i) => {
-  const at = (n: number) => Math.abs(Math.sin((i + 1) * n + 11) * 43758.5453) % 1;
-  return [r(at(12.9898) * W), r(at(78.233) * 190), r(0.6 + at(37.719) * 0.9)] as const;
-}).filter(([x, y]) => Math.hypot(x - 380, (y - 140) / 1.4) > 66); // none in front of the moon
+const stars = starsIn(46, W, 190).filter(([x, y]) => Math.hypot(x - 380, (y - 140) / 1.4) > 66); // none in front of the moon
 ---
 
 <figure class="seasons">
@@ -116,27 +91,27 @@ const stars = Array.from({ length: 46 }, (_, i) => {
       <path class="water" d="M402 352C452 358 470 364 420 374S300 388 350 402S470 424 330 470H520C560 430 470 408 420 398S420 384 462 374S480 356 402 352Z" />
 
       <g class="wires">
-        {wires.map(([x1, y1, x2, y2, sag]) => (
+        {wires.map((wire) => (
           <path
-            data-wire={[x1, y1, x2, y2, sag].join(' ')}
-            d={`M${x1} ${y1}Q${r((x1 + x2) / 2)} ${r((y1 + y2) / 2 + sag)} ${x2} ${y2}`}
+            data-wire={wire.join(' ')}
+            d={wirePath(wire)}
           />
         ))}
       </g>
-      {towers.map(([x, ground, h], i) => (
-        <use
-          href="#tower"
-          class:list={['tower', i > 0 && 'distant']}
-          transform={`translate(${r(x - (277 * h) / 546)} ${ground - h}) scale(${(h / 546).toFixed(4)})`}
-        />
+      {towers.map((place, i) => (
+        <use href="#tower" class:list={['tower', i > 0 && 'distant']} transform={placeTower(place)} />
       ))}
       {Object.entries(animals).map(([season, group]) => (
         <g class:list={['ritu', 'animals', season]}>
-          {group.map(([Animal, x, ground, height, turned]) => (
-            <g transform={`translate(${x} ${ground - height})${turned ? ' scale(-1 1)' : ''}`}>
-              <Animal x={-height * 1.5} y="0" width={height * 3} height={height} />
-            </g>
-          ))}
+          {group.map((animal) => {
+            const [name, x, ground, height, turned] = animal;
+            const Drawing = drawings[name];
+            return (
+              <g data-animal={animal.join(' ')} transform={`translate(${x} ${ground - height})${turned ? ' scale(-1 1)' : ''}`}>
+                <Drawing x={-height * 1.5} y="0" width={height * 3} height={height} />
+              </g>
+            );
+          })}
         </g>
       ))}
     </svg>

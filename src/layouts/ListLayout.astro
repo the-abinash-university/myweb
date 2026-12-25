@@ -16,5 +16,5 @@ const entries = await entriesIn(section);
 <SiteLayout title={label} description={description} noindex={entries.length === 0}>
   <h1>{label}{nativeLabel && ' '}{nativeLabel && <span class="native" lang="sa">{nativeLabel}</span>}</h1>
   <p class="lede">{lede}</p>
-  {entries.length > 0 ? <EntryList entries={entries} /> : <p>Nothing published here yet.</p>}
+  {entries.length > 0 ? <EntryList entries={entries} leaves={section === 'sanskrit'} /> : <p>Nothing published here yet.</p>}
 </SiteLayout>

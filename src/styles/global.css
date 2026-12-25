@@ -103,7 +103,7 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-padding-top: 1.5rem; }
+html { scroll-padding-top: 1.5rem; overflow-x: clip; } /* full-width art ignores the scrollbar */
 
 body {
   max-width: 46rem;
@@ -211,7 +211,7 @@ a:hover { text-decoration-thickness: 2px; }
 .native { margin-left: 0.6em; color: var(--ochre); font-size: 0.8em; }
 
 /* Word by word */
-.words { margin: 0; }
+.words { margin: 0 0 1.5rem; }
 .words div {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -230,28 +230,38 @@ a:hover { text-decoration-thickness: 2px; }
   position: relative;
   height: clamp(21rem, 56vw, 29rem);
   overflow: hidden;
-  mask: linear-gradient(to right, transparent, black 7%, black 93%, transparent), linear-gradient(transparent, black 14%, black 88%, transparent);
+  mask: linear-gradient(to right, transparent, black 7%, black 93%, transparent), linear-gradient(transparent, black 14%, black 92%, transparent);
   mask-composite: intersect;
 }
 .scene > svg, .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* wind.js reads its three colours from here */
-.scene canvas { color: var(--green); text-decoration-color: var(--ochre); outline-color: light-dark(#fffdf6, #f3ecd9); }
-.scene .tower { fill: color-mix(in oklab, var(--green) 80%, var(--ink)); }
-.scene .animals { fill: color-mix(in oklab, var(--green) 62%, var(--ink)); }
-.scene .distant { opacity: 0.6; }
-.scene .wires { fill: none; stroke: var(--green); }
-.scene.windy .wires { display: none; }
-.scene .hill stop:first-child { stop-color: color-mix(in oklab, var(--green) var(--depth), var(--paper)); }
-.scene .hill stop:last-child { stop-color: color-mix(in oklab, var(--green) calc(var(--depth) / 4), var(--paper)); }
+/* The plants. Moonlight is dim, so at night they darken; only the steel still shines. */
+.scene canvas {
+  color: light-dark(var(--green), color-mix(in oklab, var(--green) 42%, var(--paper)));
+  text-decoration-color: light-dark(var(--ochre), color-mix(in oklab, var(--ochre) 55%, var(--paper)));
+  outline-color: light-dark(#fffdf6, #a3a297);
+}
+:is(.scene, .horizon) .tower { fill: color-mix(in oklab, var(--green) 80%, var(--ink)); }
+/* Each animal in its own colour: by day, and by moonlight. */
+.scene [data-animal^='blackbuck'] { fill: light-dark(#4b3323, #5e4a3c); }
+.scene [data-animal^='elephant'] { fill: light-dark(#5f5953, #57555a); }
+.scene [data-animal^='peafowl'] { fill: light-dark(#1d5a58, #2a5c60); }
+.scene [data-animal^='goose'] { fill: light-dark(#7d7c77, #77797d); }
+.scene [data-animal^='crane'] { fill: light-dark(#66707a, #66707b); }
+:is(.scene, .horizon) .distant { opacity: 0.6; }
+:is(.scene, .horizon) .wires { fill: none; stroke: var(--green); }
+.scene.windy .wires, .scene.windy .animals > * { display: none; }
+:is(.scene, .horizon) .hill stop:first-child { stop-color: color-mix(in oklab, var(--green) var(--depth), var(--paper)); }
+:is(.scene, .horizon) .hill stop:last-child { stop-color: color-mix(in oklab, var(--green) calc(var(--depth) / 4), var(--paper)); }
 .scene .water { fill: color-mix(in oklab, var(--ochre) 9%, var(--paper)); }
 /* The sun by day; the moon and stars by night */
-.scene { --sun: var(--ochre); }
-.scene .sharad, .scene .shishira { --sun: #d8842f; }
-.scene .glow { fill: light-dark(var(--sun), #f3ecd9); opacity: 0.1; }
-.scene .disc { fill: light-dark(color-mix(in oklab, var(--sun) 55%, var(--paper)), #f3ecd9); }
+:is(.scene, .horizon) { --sun: var(--ochre); }
+[data-season='sharad'] .horizon, [data-season='shishira'] .horizon, .scene .sharad, .scene .shishira { --sun: #d8842f; }
+:is(.scene, .horizon) .glow { fill: light-dark(var(--sun), #f3ecd9); opacity: 0.1; }
+:is(.scene, .horizon) .disc { fill: light-dark(color-mix(in oklab, var(--sun) 55%, var(--paper)), #f3ecd9); }
 .scene .day { fill: light-dark(color-mix(in oklab, var(--sun) 55%, var(--paper)), transparent); }
 .scene .moon { fill: light-dark(transparent, #f3ecd9); }
-.scene .stars { fill: light-dark(transparent, #f3ecd9); opacity: 0.7; }
+:is(.scene, .horizon) .stars { fill: light-dark(transparent, #f3ecd9); opacity: 0.7; }
 :root:has([value='varsha']:checked) .stars { display: none; }
 .scene .cloud { fill: color-mix(in oklab, var(--green) 24%, var(--paper)); }
 .scene .cloud.pale { fill: color-mix(in oklab, var(--green) 11%, var(--paper)); }
@@ -275,9 +285,9 @@ a:hover { text-decoration-thickness: 2px; }
 .seasons figcaption p { margin: 0; }
 .wind-toggle { margin-top: 0.35rem; padding: 0.35rem 0.5rem; border: 0; background: none; color: var(--muted); font: inherit; font-size: 1rem; font-style: italic; cursor: pointer; }
 .wind-toggle:hover { color: var(--ochre); }
-@media (prefers-reduced-motion: reduce) { .ritu { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ritu, .wave .sweep { animation: none !important; } }
 
-/* A plant of the season: in the margin where there is room, otherwise above the footer */
+/* A plant of the season: in the margin where there is room */
 .plant {
   width: 10rem;
   height: 13rem;
@@ -290,9 +300,10 @@ a:hover { text-decoration-thickness: 2px; }
   opacity: 0.55;
   pointer-events: none;
 }
-main:has(.plate) + .plant { display: none; }
+main + .plant { display: none; }
 @media (min-width: 80rem) {
-  main + .plant {
+  main:not(:has(.plate)) + .plant {
+    display: block;
     position: fixed;
     right: 1rem;
     bottom: 0;
@@ -310,9 +321,89 @@ main:has(.plate) + .plant { display: none; }
 .plate figure p { margin: 0.75rem 0 0; line-height: 1.4; text-wrap: balance; }
 .plate small { display: block; color: var(--muted); font-size: 0.95rem; }
 
-/* Lists of posts, projects and publications */
+/* The horizon at the foot of every page but home. The sun rises as you read. */
+.horizon {
+  width: min(100vw, 53rem);
+  height: 13rem;
+  margin: 0 0 0 50%;
+  translate: -50%;
+  overflow: hidden;
+  pointer-events: none;
+  mask: linear-gradient(to right, transparent, black 9%, black 91%, transparent), linear-gradient(black 80%, transparent);
+  mask-composite: intersect;
+}
+.horizon svg { display: block; width: 100%; height: 100%; }
+.horizon .wires { stroke-width: 0.8; opacity: 0.75; }
+.site-footer { border-top: 0; }
+main:has(.plate) ~ .site-footer { border-top: 1px solid var(--line); }
+[data-season='varsha'] .horizon :is(.rising, .stars) { display: none; } /* overcast */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rising { animation: rise linear both; animation-timeline: scroll(root); }
+  }
+}
+@keyframes rise { from { transform: translateY(120px); } }
+
+/* Moving between pages: a soft cross-fade, in browsers that support it */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+
+/* The curve on a topic page, drawn from left to right */
+.wave { margin: 2rem 0 2.5rem; }
+.wave svg { display: block; width: 100%; height: clamp(8rem, 26vw, 11.5rem); overflow: visible; }
+.wave path { fill: none; stroke: var(--ochre); stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.wave .rest { stroke: var(--line); stroke-width: 1; }
+.wave .second { stroke: var(--green); }
+.wave .sweep { animation: sweep 3.5s linear; }
+@keyframes sweep { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px 0 -10px 0); } }
+.wave figcaption { margin-top: 0.75rem; }
+.wave p { margin: 0; font-style: italic; text-wrap: pretty; }
+.wave small { color: var(--muted); font-size: 0.95rem; }
+
+/* Palm leaves, as old Sanskrit books were made: long leaves, ruled, strung on a cord */
+.leaf, .leaves li {
+  --leaf: color-mix(in oklab, var(--ochre) 9%, var(--paper));
+  position: relative;
+  border: 1px solid color-mix(in oklab, var(--ochre) 28%, var(--paper));
+  border-radius: 14px 11px 13px 10px / 48% 52% 46% 54%;
+  background:
+    repeating-linear-gradient(0.4deg, transparent 0 6px, color-mix(in oklab, var(--ochre) 5%, transparent) 6px 7px),
+    var(--leaf);
+}
+.leaf::before, .leaf::after, .leaves li::before, .leaves li::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 7px);
+  left: 1.4rem;
+  width: 13px;
+  height: 13px;
+  border: 1px solid color-mix(in oklab, var(--ochre) 45%, var(--paper));
+  border-radius: 50%;
+  background: var(--paper);
+}
+.leaf::after, .leaves li::after { left: auto; right: 1.4rem; }
+.leaf { margin: 2.5rem 0; padding: 2.25rem 3.75rem; }
+.leaf .verse { margin: 0; }
+.leaves { position: relative; margin-top: 2rem; }
+/* The two cords, seen between the leaves */
+.leaves::before {
+  content: '';
+  position: absolute;
+  inset: 1rem calc(1.4rem + 6.5px);
+  border: solid var(--ochre);
+  border-width: 0 1.5px;
+}
+.entries.leaves li { margin-bottom: 1.1rem; padding: 1.1rem 3.75rem 1.2rem; }
+.leaves .meta { margin-top: 0.15rem; }
+
+/* The first letter of a story */
+.story > p:first-child::first-letter { float: left; padding: 0.06em 0.09em 0 0; color: var(--ochre); font-size: 3.35em; line-height: 0.8; }
+
+/* Lists of posts, projects and publications: points along a wire */
 .entries { padding: 0; list-style: none; }
 .entries li { margin-bottom: 1.75rem; }
+.entries:not(.leaves) { margin-top: 2rem; border-left: 1px solid var(--green); }
+.entries:not(.leaves) li { position: relative; padding-left: 1.5rem; }
+.entries:not(.leaves) li::before { content: ''; position: absolute; top: 0.6rem; left: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--ochre); }
 .entries h2, .entries h3 { margin: 0 0 0.25rem; color: inherit; font-size: 1.3rem; }
 .entries p { margin: 0; }
 .meta { display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--muted); font-size: 1rem; }
@@ -366,6 +457,12 @@ main:has(.plate) + .plant { display: none; }
   .timescales li:last-child { padding-bottom: 0; }
   .timescales li::before { top: 0.55rem; left: -5px; }
   .verse blockquote { font-size: 1.25rem; }
+  .leaf { margin-inline: -0.5rem; padding: 1.75rem 2.1rem; }
+  .entries.leaves li { padding-inline: 2.1rem; }
+  .leaf::before, .leaves li::before { left: 0.6rem; }
+  .leaf::after, .leaves li::after { right: 0.6rem; }
+  .leaves::before { inset-inline: calc(0.6rem + 6.5px); }
+  .horizon { height: 10rem; }
   .plate { grid-template-columns: 1fr; margin: 3rem 0; }
   .plate .plant { width: 15rem; height: 20rem; margin: 0 auto; }
   .prose .portrait { width: 8rem; margin-left: 1rem; }
@@ -376,7 +473,7 @@ main:has(.plate) + .plant { display: none; }
   :root, :root[data-theme] { color-scheme: light; --paper: white; }
   body { max-width: none; padding: 0; font-size: 10.5pt; }
   main { padding: 0; }
-  .site-header, .site-footer, .plant, body::before, body::after { display: none; }
+  .site-header, .site-footer, .plant, .horizon, body::before, body::after { display: none; }
   h2, h3 { break-after: avoid; }
   li { break-inside: avoid; }
 }

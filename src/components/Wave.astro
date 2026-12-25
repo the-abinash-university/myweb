@@ -1,0 +1,30 @@
+---
+// The curve at the top of a topic page. It is drawn once, from left to right,
+// the way an oscilloscope would. The equations are in src/lib/waves.ts.
+import { waves, type WaveId } from '../lib/waves';
+
+interface Props {
+  id: WaveId;
+  caption?: string;
+}
+const { id, caption } = Astro.props;
+const { span, curve, second, rest, low, high } = waves[id]();
+const [W, H] = [700, 190];
+const y = (value: number) => (8 + ((high - value) / (high - low)) * (H - 16)).toFixed(1);
+const line = (values: number[]) =>
+  `M${values.map((value, i) => `${((i / (values.length - 1)) * W).toFixed(1)} ${y(value)}`).join('L')}`;
+---
+
+<figure class="wave">
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+    <path class="rest" d={`M0 ${y(rest)}H${W}`} />
+    <g class="sweep">
+      {second && <path class="second" d={line(second)} />}
+      <path d={line(curve)} />
+    </g>
+  </svg>
+  <figcaption>
+    {caption && <p>{caption}</p>}
+    <small>{span}, calculated from a textbook model</small>
+  </figcaption>
+</figure>

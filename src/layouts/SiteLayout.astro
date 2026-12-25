@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import Horizon from '../components/Horizon.astro';
 import { getHome } from '../lib/content';
 import { seasonOn } from '../lib/seasons';
 
@@ -10,9 +11,10 @@ interface Props {
   description: string;
   noindex?: boolean;
   type?: 'website' | 'article';
+  horizon?: boolean;
 }
 
-const { title, description, noindex = false, type = 'website' } = Astro.props;
+const { title, description, noindex = false, type = 'website', horizon = true } = Astro.props;
 const home = (await getHome()).data;
 const pageTitle = title ? `${title} | ${home.name}` : `${home.name} | ${home.title}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -51,6 +53,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <div class="plant" aria-hidden="true"></div>
+    {horizon && <Horizon />}
     <Footer />
   </body>
 </html>

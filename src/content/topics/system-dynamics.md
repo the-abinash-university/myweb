@@ -2,6 +2,8 @@
 title: System dynamics
 time: Seconds
 order: 3
+wave: frequency
+waveCaption: A generator trips. Frequency falls, the governors answer, and the grid settles a little below 60 Hz.
 description: How the grid moves after a disturbance, as machines swing, controls respond and frequency finds its balance again.
 ---
 

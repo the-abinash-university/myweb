@@ -2,6 +2,8 @@
 title: Grid planning
 time: Years
 order: 4
+wave: planning
+waveCaption: Demand rises and falls each year, a little higher every time. Capacity can only grow in steps.
 description: How engineers decide today what the grid will need years from now, balancing reliability, cost and uncertainty.
 ---
 

@@ -43,7 +43,7 @@ Copy `sanskrit/_template.md` and fill it in: the verse, how to read it, its mean
 
 ### The six seasons
 
-The rule for the landscape is *satya*, truth: show only what really happens in that season. Light mode is day, with the sun. Dark mode is night, with the moon and stars.
+The rule for the landscape is *satya*, truth: show only what really happens in that season. Light mode is day, with the sun. Dark mode is night, with the moon and stars. At night the elephants still walk, the geese, cranes and blackbuck rest, and the peafowl sleeps in the tree.
 
 The site changes with the season: its colours, the landscape on the home page, and the plant beside the text. Visitors can choose another season under the landscape, and their choice lasts until they close the tab.
 
@@ -51,7 +51,8 @@ The site changes with the season: its colours, the landscape on the home page, a
 | --- | --- |
 | The words, the true note under the landscape, or the credit for a plant | `seasons` in `home.md` |
 | The weather: wind, rain, what grows, how low the wires hang | the `SEASONS` table at the top of `public/wind.js` |
-| The animals | `animals` in `src/components/Seasons.astro`; the drawings are in `src/assets/animals/` |
+| Which animals appear, and where they roam | `animals` in `src/components/Seasons.astro`; the drawings are in `src/assets/animals/` |
+| How the animals walk, feed and sleep | the `MOVES` table in `public/wind.js` |
 | The colours | the "six seasons" block in `src/styles/global.css` |
 | A plant | replace its file in `src/assets/seasons/`. Use a drawing on a transparent background: only its shape is used, and the season supplies the colour. |
 
@@ -64,6 +65,7 @@ The site changes with the season: its colours, the landscape on the home page, a
 | `tags` | entries | `[tutorial, protection]` |
 | `topics` | entries | `[grid-planning]`. Lists the entry on that topic's page. Use file names from `topics/`. |
 | `time`, `order` | topics | The word on the wire, and its position |
+| `wave`, `waveCaption` | topics | The curve at the top of the page, and the words under it. Choose `switching`, `fault`, `frequency` or `planning`, or leave both out. |
 | `draft: true` | everything except `home.md` | Hides it from the real site |
 | `publicationUrl` | publications | Link to the paper or event |
 | `verse`, `words` | Sanskrit | The verse is required, the word list is optional |
@@ -98,7 +100,10 @@ Astro runs once, reads your Markdown, and writes plain HTML files into `dist/`. 
 | `src/components/` | Reusable pieces |
 | `src/lib/tower.ts` | The outline of the tower, your mark |
 | `src/components/Seasons.astro` | The landscape on the home page: everything that stands still |
-| `public/wind.js` | The landscape again: everything the wind moves. It stays still for visitors who ask for less motion. |
+| `src/components/Horizon.astro` | The power line at the foot of the other pages. The sun or moon rises as you read. |
+| `src/lib/landscape.ts` | Hills, wires and stars, shared by both landscapes |
+| `src/lib/waves.ts`, `src/components/Wave.astro` | The curves on the topic pages: the equations, and the drawing |
+| `public/wind.js` | The landscape again: everything that moves, including the animals. It stays still for visitors who ask for less motion. |
 | `src/lib/seasons.ts` | Works out which season it is |
 | `src/styles/global.css` | The whole Kalidas theme |
 | `public/` | Files copied as they are: icons, PDFs, `theme.js`, `_headers`, `_redirects` |
@@ -122,7 +127,8 @@ Do these on a branch (`git switch -c practice`) with `npm run dev` running.
 3. **CSS:** in `global.css`, change `--ochre`. The first colour in `light-dark()` is for light mode, the second for dark.
 4. **Components:** in `src/pages/index.astro`, move `<Timescales />` below the verse, look at the result, then move it back.
 5. **Drawing:** in `Seasons.astro`, add another `[x, ground, height]` to `towers` and watch the power line grow.
-6. **Schema:** add an optional `readingTime` field in `content.config.ts`, then display it in `src/pages/[section]/[id].astro`.
+6. **Engineering:** in `src/lib/waves.ts`, change the inertia or the droop in `frequency` and watch how far the frequency falls.
+7. **Schema:** add an optional `readingTime` field in `content.config.ts`, then display it in `src/pages/[section]/[id].astro`.
 
 ### What to learn, in order
 

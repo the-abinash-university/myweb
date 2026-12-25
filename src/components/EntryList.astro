@@ -6,11 +6,12 @@ import Date from './Date.astro';
 interface Props {
   entries: CollectionEntry<Section>[];
   heading?: 'h2' | 'h3';
+  leaves?: boolean; // as palm leaves on a cord, instead of points on a wire
 }
-const { entries, heading: Heading = 'h2' } = Astro.props;
+const { entries, heading: Heading = 'h2', leaves = false } = Astro.props;
 ---
 
-<ul class="entries">
+<ul class:list={['entries', leaves && 'leaves']}>
   {entries.map((entry) => (
     <li>
       <Heading>

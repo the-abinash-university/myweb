@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { seasonIds } from './lib/seasons';
+import { waveIds } from './lib/waves';
 
 // Files starting with "_" (such as _template.md) are ignored.
 const markdownIn = (folder: string) =>
@@ -51,6 +52,8 @@ export const collections = {
       time: z.string(),
       order: z.number(),
       description: z.string(),
+      wave: z.enum(waveIds).optional(),
+      waveCaption: z.string().optional(),
       draft: z.boolean().default(false),
     }),
   }),

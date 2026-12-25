@@ -12,7 +12,7 @@ const { heading, title, name, description, links, verse, seasons, knowsAbout } =
 const { Content } = await render(home);
 ---
 
-<SiteLayout description={description}>
+<SiteLayout description={description} horizon={false}>
   <JsonLd
     data={{
       '@type': 'Person',

@@ -1,0 +1,33 @@
+---
+// The line goes on: hills, towers and wires at the foot of every page except
+// home, which has the full landscape. The sun (by night, the moon) rises as
+// you read, in browsers that support it; in others it has already risen.
+import { placeTower, ridge, starsIn, wirePath, wiresAlong } from '../lib/landscape';
+import { tower } from '../lib/tower';
+
+const [W, H] = [864, 210];
+const hills = [
+  [ridge(W, H, 150, 90, 3.4, true), 15],
+  [ridge(W, H, 172, 60, 1.2), 28],
+  [ridge(W, H, 196, 40, 5.1), 44],
+] as const;
+const towers = [[196, 200, 150], [430, 184, 84], [578, 174, 52], [676, 168, 34], [742, 164, 23]] as const;
+---
+
+<div class="horizon" aria-hidden="true">
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice">
+    <defs>
+      {hills.map(([, depth], i) => (
+        <linearGradient id={`hill-${i}`} class="hill" style={`--depth: ${depth}%`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" /><stop offset="0.8" />
+        </linearGradient>
+      ))}
+      <path id="tower" d={tower} />
+    </defs>
+    <g class="stars">{starsIn(26, W, 90).map(([cx, cy, size]) => <circle cx={cx} cy={cy} r={size} />)}</g>
+    <g class="rising"><circle class="glow" cx="330" cy="66" r="46" /><circle class="disc" cx="330" cy="66" r="24" /></g>
+    {hills.map(([d], i) => <path d={d} fill={`url(#hill-${i})`} />)}
+    <g class="wires">{wiresAlong(towers).map((wire) => <path d={wirePath(wire)} />)}</g>
+    {towers.map((place, i) => <use href="#tower" class:list={['tower', i > 0 && 'distant']} transform={placeTower(place)} />)}
+  </svg>
+</div>
